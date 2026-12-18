@@ -15,10 +15,11 @@ struct TitleView: View {
                 Circle()
                     .stroke(Theme.gold.opacity(0.6), lineWidth: 3)
                     .frame(width: 150, height: 150)
-                Image(systemName: "bird.fill")
-                    .font(.system(size: 64))
-                    .foregroundStyle(Theme.gold)
-                    .rotationEffect(.degrees(-12))
+                Image("CapitolEmblem")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 112, height: 112)
+                    .accessibilityHidden(true)
             }
             VStack(spacing: 8) {
                 Text("THE HUNGER GAMES")
