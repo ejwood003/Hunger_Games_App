@@ -1,0 +1,149 @@
+[
+  {
+    "id": "s74_firestorm", "kind": "setpiece", "arenas": ["games74"], "day": 2, "turn": 2,
+    "global": {
+      "announce": "The air fills with smoke. The Gamemakers have set the forest on fire!",
+      "npcDeaths": 1, "cause": "the firestorm",
+      "zones": ["forest", "deepForest"]
+    },
+    "title": "Wall of Fire",
+    "text": "A wall of flame races through the trees toward you, and fireballs arc overhead.",
+    "choices": [
+      { "text": "Run downhill toward water", "check": { "stat": "agility", "difficulty": 12 },
+        "success": { "text": "You outrun the flames, lungs scorched, and collapse at the water's edge.", "thirst": 30, "flee": true },
+        "failure": { "text": "A fireball clips your leg. The pain is blinding, but you keep running.", "health": -20, "flee": true } },
+      { "text": "Shelter behind rocks and endure it", "check": { "stat": "endurance", "difficulty": 12 },
+        "success": { "text": "The heat washes over you. You survive, singed and coughing.", "health": -6 },
+        "failure": { "text": "The heat and smoke very nearly finish you.", "health": -22 } }
+    ]
+  },
+  {
+    "id": "s74_rulechange", "kind": "setpiece", "arenas": ["games74"], "day": 3, "turn": 3,
+    "global": {
+      "announce": "Claudius Templesmith's voice booms across the arena: a rule change! Two tributes from the same district may be crowned victors, if they are the last two alive.",
+      "flag": "ruleChange"
+    },
+    "title": "A Rule Change",
+    "text": "Claudius Templesmith's voice booms across the arena: a rule change! Two tributes from the same district may be crowned victors, if they are the last two alive."
+  },
+  {
+    "id": "s74_feast", "kind": "setpiece", "arenas": ["games74"], "day": 4, "turn": 5,
+    "global": {
+      "announce": "\"Tomorrow at dawn there will be a feast at the Cornucopia. Each of you needs something desperately... and we plan to be generous hosts.\"",
+      "flag": "feast"
+    },
+    "title": "The Feast",
+    "text": "\"Tomorrow at dawn there will be a feast at the Cornucopia. Each of you needs something desperately... and we plan to be generous hosts.\""
+  },
+  {
+    "id": "e74_feast_table", "kind": "encounter", "arenas": ["games74"], "forced": true, "once": true, "minDay": 5,
+    "zones": ["cornucopia"], "requires": { "flag": "feast" },
+    "title": "The Feast",
+    "text": "A table stands before the Cornucopia, piled with backpacks marked with district numbers. Yours is small and orange.",
+    "choices": [
+      { "text": "Sprint for your pack", "check": { "stat": "agility", "difficulty": 12 },
+        "success": { "text": "You snatch your pack and are gone before anyone can reach you. Inside: Capitol medicine and bread.", "items": ["medkit", "bread"], "sponsor": 6 },
+        "failure": { "text": "You grab it, but someone was waiting.", "items": ["medkit"], "ambush": true } },
+      { "text": "Wait for an opening", "check": { "stat": "stealth", "difficulty": 13 },
+        "success": { "text": "While the others clash, you slip in and out unseen.", "items": ["medkit"] },
+        "failure": { "text": "Someone was waiting for exactly that.", "ambush": true } },
+      { "text": "Leave it", "success": { "text": "Whatever is in there isn't worth dying for." } }
+    ]
+  },
+  {
+    "id": "e74_trackerjackers", "kind": "encounter", "arenas": ["games74"], "once": true, "minDay": 2, "weight": 1.2,
+    "zones": ["forest", "deepForest"],
+    "title": "Tracker Jacker Nest",
+    "text": "A gray, papery nest hangs from a branch above you: tracker jackers, wasps whose venom brings hallucinations and death. Below, someone has made camp.",
+    "choices": [
+      { "text": "Saw through the branch and drop it on the camp", "requires": { "itemTag": "blade" },
+        "check": { "stat": "craftsmanship", "difficulty": 11 },
+        "success": { "text": "The nest crashes down onto the camp. Screams. You flee with only a few stings.", "killNearby": 1, "status": "hallucinating", "statusTurns": 3, "sponsor": 10 },
+        "failure": { "text": "The branch cracks too early. The swarm boils up around you.", "health": -18, "status": "hallucinating", "statusTurns": 5 } },
+      { "text": "Back away very slowly", "check": { "stat": "stealth", "difficulty": 10 },
+        "success": { "text": "You inch away without disturbing the nest." },
+        "failure": { "text": "One drifts down, then a dozen. You run, but they find you.", "health": -12, "status": "hallucinating", "statusTurns": 4 } }
+    ]
+  },
+  {
+    "id": "e74_pyramid", "kind": "encounter", "arenas": ["games74"], "once": true, "weight": 1.5,
+    "zones": ["cornucopia", "plain"],
+    "title": "The Careers' Supplies",
+    "text": "The Careers have stacked their supplies in a pyramid, and the ground around it is mined. A sack of apples sits on top.",
+    "choices": [
+      { "text": "Shoot the apple sack to set off the mines", "requires": { "skill": "bow", "tier": "trained" },
+        "check": { "stat": "perception", "skill": "bow", "difficulty": 11 },
+        "success": { "text": "Your arrow tears the sack open. Apples spill and the mines go off in a roar. The Careers' supplies are gone.", "sponsor": 20, "flag": "careerSupplyDestroyed" },
+        "failure": { "text": "Your arrow misses. Someone shouts.", "ambush": true } },
+      { "text": "Pick a safe path through the mines", "requires": { "stat": "intelligence", "min": 7 },
+        "check": { "stat": "intelligence", "difficulty": 11 },
+        "success": { "text": "You copy the exact steps the Careers' guard took and leave with food and water.", "items": ["dried_beef", "water_flask", "bread"] },
+        "failure": { "text": "Click. You throw yourself flat as the ground erupts.", "health": -25 } },
+      { "text": "Leave it alone", "success": { "text": "Not worth it." } }
+    ]
+  },
+  {
+    "id": "e74_wheat", "kind": "encounter", "arenas": ["games74"], "weight": 1,
+    "zones": ["field"],
+    "title": "The Wheat Field",
+    "text": "Grain stands taller than your head. Something rustles inside, close.",
+    "choices": [
+      { "text": "Push through, weapon ready", "check": { "stat": "perception", "difficulty": 11 },
+        "success": { "text": "Only a rabbit. You catch your breath, and the rabbit.", "items": ["cooked_rabbit"] },
+        "failure": { "text": "Something lunges out of the wheat!", "ambush": true } },
+      { "text": "Skirt around the edge", "success": { "text": "You give the field a wide berth." } }
+    ]
+  },
+  {
+    "id": "e74_cave", "kind": "encounter", "arenas": ["games74"], "once": true,
+    "zones": ["rocks"],
+    "title": "Hidden Cave",
+    "text": "Behind a curtain of vines is a small, dry cave above the stream.",
+    "choices": [
+      { "text": "Shelter here for a while", "success": { "text": "Out of the wind and out of sight, you rest properly for the first time.", "health": 18 } }
+    ]
+  },
+  {
+    "id": "e74_mockingjay", "kind": "encounter", "arenas": ["games74"], "once": true, "weight": 0.6,
+    "zones": ["forest", "deepForest"],
+    "title": "Mockingjays",
+    "text": "Mockingjays fill the branches, trading songs back and forth.",
+    "choices": [
+      { "text": "Whistle a four-note tune", "success": { "text": "The birds pick it up and carry it through the arena. Somewhere, someone might whistle back.", "sponsor": 6 } },
+      { "text": "Stay silent", "success": { "text": "You move on quietly." } }
+    ]
+  },
+  {
+    "id": "e74_lake", "kind": "encounter", "arenas": ["games74"], "weight": 1,
+    "zones": ["lake"],
+    "title": "Lakeshore",
+    "text": "The lake is calm and clear.",
+    "choices": [
+      { "text": "Wade in and search the reeds", "check": { "stat": "perception", "difficulty": 10 },
+        "success": { "text": "Half-buried in the reeds: someone's lost water flask.", "items": ["water_flask"] },
+        "failure": { "text": "Just weeds and cold water." } },
+      { "text": "Keep moving", "success": { "text": "You don't like being this exposed." } }
+    ]
+  },
+  {
+    "id": "e74_camouflage", "kind": "encounter", "arenas": ["games74"], "once": true, "weight": 0.6,
+    "zones": ["stream"],
+    "title": "Painted Into the Bank",
+    "text": "Someone hid here by painting themselves into the riverbank with mud and leaves. They're long gone, but they left something behind.",
+    "choices": [
+      { "text": "Search the bank", "check": { "stat": "perception", "difficulty": 10 },
+        "success": { "text": "A camouflage cloak, carefully folded.", "items": ["camo_cloak"] },
+        "failure": { "text": "Nothing but mud." } }
+    ]
+  },
+  {
+    "id": "g74_fireballs", "kind": "gamemaker", "arenas": ["games74"], "weight": 1.5,
+    "title": "Fireballs",
+    "text": "A shriek of machinery. A fireball arcs out of the trees and slams into the ground beside you.",
+    "choices": [
+      { "text": "Run!", "check": { "stat": "agility", "difficulty": 11 },
+        "success": { "text": "You dodge two more and burst out of range.", "flee": true },
+        "failure": { "text": "The third one catches you.", "health": -18, "flee": true } }
+    ]
+  }
+]

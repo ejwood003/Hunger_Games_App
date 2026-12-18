@@ -1,0 +1,39 @@
+{
+  "id": "games50",
+  "name": "The Meadow Arena",
+  "summary": "A breathtaking meadow of flowers around the Cornucopia, ringed by forest. A smoking mountain rises to the south. To the north, past a band of hedges, the ground drops away at a sheer cliff. Everything here is beautiful, and almost everything is poisonous.",
+  "rows": [
+    "..XXXXX..",
+    ".HHHHHHH.",
+    "FFFFFFFFF",
+    "FFFFSFFFF",
+    "FMMMSMMMF",
+    "MMMMMMMMM",
+    "MMMMCMMMM",
+    "SMMMMMMMF",
+    "SMMMMMMFF",
+    "FFFMMMFFF",
+    ".KKKKKKK.",
+    "..KKVKK.."
+  ],
+  "legend": {
+    "C": "cornucopia",
+    "M": "meadow",
+    "F": "forest",
+    "H": "hedge",
+    "K": "mountain",
+    "V": "volcano",
+    "X": "cliff",
+    "S": "stream"
+  },
+  "nightCold": 2,
+  "freshWater": true,
+  "startingOutfit": ["tunic_50", "sandals_50"],
+  "cornucopiaLoot": [
+    "knife", "sword", "spear", "axe", "throwing_knives", "blowgun", "mace", "net",
+    "medkit", "iodine", "bread", "dried_beef", "water_flask", "rope", "backpack_large",
+    "leather_vest", "sturdy_boots"
+  ],
+  "herdMutt": "bird_mutts",
+  "endgame": "lava"
+}

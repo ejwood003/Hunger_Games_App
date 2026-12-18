@@ -1,0 +1,14 @@
+{
+  "female": [
+    "Lyra", "Calla", "Junia", "Opal", "Wren", "Sable", "Delphine", "Tansy", "Marigold", "Ivy",
+    "Briar", "Coral", "Fennel", "Linnea", "Posy", "Hazel", "Saffron", "Velvet", "Ember", "Lark",
+    "Willa", "Juniper", "Sorrel", "Clementine", "Fleur", "Dahlia", "Maple", "Aster", "Petra", "Celandine",
+    "Thistle", "Nova", "Garnet", "Lilac", "Bryony", "Cressida", "Fern", "Indigo", "Mirela", "Rosalind"
+  ],
+  "male": [
+    "Bram", "Cassius", "Flint", "Rowan", "Tobias", "Silas", "Thorne", "Jasper", "Corwin", "Garrick",
+    "Hollis", "Kade", "Lennox", "Marlow", "Orrin", "Pike", "Quill", "Rook", "Slate", "Tavish",
+    "Vance", "Wade", "Ash", "Birch", "Colt", "Dorian", "Ezra", "Fallow", "Gideon", "Hale",
+    "Ivo", "Jory", "Kestrel", "Lucan", "Merrick", "Nash", "Otto", "Perrin", "Reeve", "Tarquin"
+  ]
+}

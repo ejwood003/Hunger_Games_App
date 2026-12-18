@@ -1,0 +1,318 @@
+[
+  {
+    "id": "c_cache", "kind": "encounter", "weight": 1,
+    "zones": ["forest", "plain", "deepForest", "meadow", "jungle", "field", "beach"],
+    "title": "Abandoned Pack",
+    "text": "A small pack lies half-hidden under the leaves. It's almost too easy.",
+    "choices": [
+      { "text": "Check for traps, then open it", "check": { "stat": "perception", "difficulty": 11 },
+        "success": { "text": "No tripwire, no hidden blade. Inside: crackers and a flask of water.", "items": ["crackers", "water_flask"] },
+        "failure": { "text": "A wire snaps taut and a hidden blade slices your hand. You grab the pack anyway.", "health": -10, "items": ["crackers"] } },
+      { "text": "Leave it", "success": { "text": "You leave it where it lies. Better safe." } }
+    ]
+  },
+  {
+    "id": "c_pit", "kind": "encounter", "weight": 0.8,
+    "zones": ["forest", "plain", "meadow", "field", "jungle"],
+    "title": "Pit Trap",
+    "text": "The ground lurches. The leaves under your feet are hiding a pit.",
+    "choices": [
+      { "text": "You'd already spotted the turned earth. Step around it", "requires": { "stat": "perception", "min": 7 },
+        "success": { "text": "You step neatly around the trap. Someone set this recently, and they can't be far.", "reveal": true } },
+      { "text": "Throw yourself backward", "check": { "stat": "agility", "difficulty": 11 },
+        "success": { "text": "You twist and land hard on the lip of the pit, sharpened stakes inches below." },
+        "failure": { "text": "You drop into a pit lined with sharpened stakes and claw your way out, bleeding.", "health": -14, "status": "bleeding", "statusTurns": 2 } }
+    ]
+  },
+  {
+    "id": "c_storm", "kind": "encounter", "weight": 0.6,
+    "title": "Freezing Rain",
+    "text": "Clouds roll in out of nowhere. The temperature plunges and icy rain lashes down.",
+    "choices": [
+      { "text": "Throw together a lean-to", "check": { "stat": "craftsmanship", "difficulty": 10 },
+        "success": { "text": "Your shelter holds. You wait out the storm cold but dry." },
+        "failure": { "text": "The wind tears your shelter apart. You're soaked and shaking.", "health": -6 } },
+      { "text": "Push on through it", "success": { "text": "You keep moving to stay warm, catching rain in your mouth as you go.", "health": -4, "thirst": 20 } }
+    ]
+  },
+  {
+    "id": "c_body", "kind": "encounter", "weight": 0.7, "minDay": 2,
+    "zones": ["forest", "plain", "deepForest", "field", "meadow", "jungle", "beach"],
+    "title": "A Fallen Tribute",
+    "text": "A tribute lies dead in the undergrowth. The hovercraft hasn't come for the body yet.",
+    "choices": [
+      { "text": "Search the body", "success": { "text": "You find a knife and a few crackers, and whisper an apology.", "items": ["knife", "crackers"], "sponsor": -2 } },
+      { "text": "Cover them with flowers", "success": { "text": "You lay wildflowers over the body. Somewhere, a district is watching, and so is the Capitol.", "sponsor": 10 } }
+    ]
+  },
+  {
+    "id": "c_tree", "kind": "encounter", "weight": 0.9,
+    "zones": ["forest", "deepForest", "jungle"],
+    "title": "Tall Tree",
+    "text": "An enormous tree towers over the canopy.",
+    "choices": [
+      { "text": "Climb for a look around", "check": { "stat": "agility", "skill": "climbing", "difficulty": 11 },
+        "success": { "text": "From the top you can see for miles: the lay of the land and the glint of the Cornucopia.", "reveal": true },
+        "failure": { "text": "A branch snaps. You fall and hit every limb on the way down.", "health": -8 } },
+      { "text": "Move on", "success": { "text": "You keep your feet on the ground." } }
+    ]
+  },
+  {
+    "id": "c_spring", "kind": "encounter", "weight": 0.7,
+    "zones": ["forest", "rocks", "mountain", "deepForest", "jungle"],
+    "title": "Trickle of Water",
+    "text": "You hear it before you see it: water dripping steadily from a mossy rock.",
+    "choices": [
+      { "text": "Drink your fill", "success": { "text": "Cool, clean water. You drink until your stomach sloshes.", "thirst": 60 } }
+    ]
+  },
+  {
+    "id": "c_tracks", "kind": "encounter", "weight": 0.8,
+    "zones": ["forest", "deepForest", "field", "plain", "meadow", "beach", "jungle"],
+    "title": "Fresh Tracks",
+    "text": "Boot prints in the mud: several people, heavy, moving fast. Careers?",
+    "choices": [
+      { "text": "Trail them carefully", "check": { "stat": "stealth", "difficulty": 12 },
+        "success": { "text": "You trail them to a careless camp and lift some food while they argue.", "items": ["dried_beef"], "sponsor": 5 },
+        "failure": { "text": "They double back. You've walked right into them!", "ambush": true } },
+      { "text": "Go the other way", "success": { "text": "You turn and put distance between you and them.", "flee": true } }
+    ]
+  },
+  {
+    "id": "c_cameras", "kind": "encounter", "weight": 0.4,
+    "title": "The Cameras Are Watching",
+    "text": "A tiny lens glints in the branches. The whole Capitol is watching you right now.",
+    "choices": [
+      { "text": "Give them a show", "check": { "stat": "charisma", "difficulty": 10 },
+        "success": { "text": "You flash a grin and a defiant salute. Somewhere, sponsors reach for their wallets.", "sponsor": 12 },
+        "failure": { "text": "Your attempt at charm falls flat. Somewhere, the Capitol laughs at you.", "sponsor": -3 } },
+      { "text": "Ignore it", "success": { "text": "You keep your head down and your face blank." } }
+    ]
+  },
+  {
+    "id": "c_glint", "kind": "encounter", "weight": 0.5,
+    "zones": ["plain", "field", "rocks", "beach", "meadow"],
+    "title": "A Glint of Metal",
+    "text": "Something metal catches the light in the grass.",
+    "choices": [
+      { "text": "Take a look", "success": { "text": "A knife, dropped in a hurry.", "items": ["knife"] } },
+      { "text": "Could be bait. Leave it", "success": { "text": "You leave it." } }
+    ]
+  },
+  {
+    "id": "c_camp", "kind": "encounter", "weight": 0.4, "once": true,
+    "zones": ["forest", "deepForest", "rocks", "jungle"],
+    "title": "Abandoned Camp",
+    "text": "A cold fire pit and a scatter of belongings. Whoever camped here left in a hurry.",
+    "choices": [
+      { "text": "Search the camp", "check": { "stat": "perception", "difficulty": 9 },
+        "success": { "text": "Under a log you find a sleeping bag and a wool hat.", "items": ["sleeping_bag", "wool_hat"] },
+        "failure": { "text": "Ashes and an empty tin. Nothing else." } },
+      { "text": "Don't linger", "success": { "text": "You move on." } }
+    ]
+  },
+  {
+    "id": "c_scattered", "kind": "encounter", "weight": 0.3, "once": true,
+    "zones": ["plain", "cornucopia", "meadow", "beach"],
+    "title": "Scattered Supplies",
+    "text": "A Cornucopia pack has been torn open and its contents strewn across the ground.",
+    "choices": [
+      { "text": "Gather what you can", "success": { "text": "You find a leather vest and a roll of bandages.", "items": ["leather_vest", "bandages"] } }
+    ]
+  },
+  {
+    "id": "c_snake", "kind": "encounter", "weight": 0.5,
+    "zones": ["field", "meadow", "jungle", "rocks"],
+    "title": "Snake!",
+    "text": "A bright-banded snake rears up from the grass, hissing.",
+    "choices": [
+      { "text": "Freeze", "check": { "stat": "willpower", "difficulty": 10 },
+        "success": { "text": "You hold perfectly still. It loses interest and slides away." },
+        "failure": { "text": "You flinch, and it strikes.", "health": -6, "status": "poisoned", "statusTurns": 3 } },
+      { "text": "Kill it", "check": { "stat": "agility", "difficulty": 11 },
+        "success": { "text": "One quick strike. You roast it over a tiny fire. It tastes like chicken.", "hunger": 25 },
+        "failure": { "text": "It's faster than you. Fangs sink into your wrist.", "health": -6, "status": "poisoned", "statusTurns": 3 } }
+    ]
+  },
+
+  {
+    "id": "f_berries", "kind": "forage", "weight": 1,
+    "zones": ["forest", "deepForest", "meadow", "field", "jungle"],
+    "title": "Berry Bush",
+    "text": "A bush heavy with plump, dark berries. Some are blackberries. Some might not be.",
+    "choices": [
+      { "text": "Study them carefully", "check": { "stat": "survival", "difficulty": 12 },
+        "success": { "text": "Mostly blackberries, but mixed in are shiny nightlock berries. You pick both and keep them well apart.", "items": ["berries", "nightlock"] },
+        "failure": { "text": "You can't tell what's safe. Better not to risk it." } },
+      { "text": "Just eat a handful", "check": { "stat": "survival", "difficulty": 13 },
+        "success": { "text": "Sweet blackberries. Delicious.", "hunger": 15 },
+        "failure": { "text": "Bitter. Your throat burns. You spit them out, but some of the poison is already in you.", "health": -15, "status": "poisoned", "statusTurns": 3 } }
+    ]
+  },
+  {
+    "id": "f_roots", "kind": "forage", "weight": 1,
+    "zones": ["plain", "field", "meadow", "forest", "stream"],
+    "title": "Wild Tubers",
+    "text": "Feathery leaves poke up from the soft soil, maybe wild tubers.",
+    "choices": [
+      { "text": "Dig them up", "check": { "stat": "survival", "difficulty": 9 },
+        "success": { "text": "Starchy roots. Not tasty, but filling.", "items": ["roots"] },
+        "failure": { "text": "They're rotten through." } }
+    ]
+  },
+  {
+    "id": "f_snare", "kind": "forage", "weight": 1,
+    "zones": ["forest", "deepForest", "field", "plain", "rocks", "meadow"],
+    "title": "Rabbit Trail",
+    "text": "A well-worn rabbit run cuts through the brush.",
+    "choices": [
+      { "text": "Set a quick snare and wait", "check": { "stat": "craftsmanship", "skill": "snares", "difficulty": 10 },
+        "success": { "text": "Within the hour you have a rabbit. You cook it on a tiny, smokeless fire.", "items": ["cooked_rabbit"] },
+        "failure": { "text": "Nothing takes the bait." } },
+      { "text": "Shoot it", "requires": { "skill": "bow", "tier": "trained" }, "check": { "stat": "perception", "skill": "bow", "difficulty": 9 },
+        "success": { "text": "One clean shot.", "items": ["cooked_rabbit"] },
+        "failure": { "text": "Your arrow thuds into the dirt. The rabbit is gone." } }
+    ]
+  },
+  {
+    "id": "f_groosling", "kind": "forage", "weight": 0.8,
+    "zones": ["forest", "deepForest", "field"],
+    "title": "Groosling Flock",
+    "text": "A flock of plump, clumsy groosling waddles through the undergrowth.",
+    "choices": [
+      { "text": "Hunt one", "check": { "stat": "perception", "skill": "bow", "difficulty": 11 },
+        "success": { "text": "You bring one down. It's big enough to feed you for a day.", "items": ["groosling"] },
+        "failure": { "text": "They scatter, squawking." } },
+      { "text": "Raid their nests", "check": { "stat": "survival", "difficulty": 9 },
+        "success": { "text": "You find a clutch of speckled eggs.", "items": ["groosling_egg"] },
+        "failure": { "text": "The nests are empty." } }
+    ]
+  },
+  {
+    "id": "f_fish", "kind": "forage", "weight": 1.2,
+    "zones": ["stream", "lake", "water", "beach"],
+    "title": "Fish in the Shallows",
+    "text": "Silver fish dart through the shallows.",
+    "choices": [
+      { "text": "Spear one", "check": { "stat": "agility", "skill": "spear", "difficulty": 11 },
+        "success": { "text": "Got one!", "items": ["fish"] },
+        "failure": { "text": "Splash. Missed." } },
+      { "text": "Rig a net or line", "check": { "stat": "craftsmanship", "skill": "nets", "difficulty": 10 },
+        "success": { "text": "Your makeshift net comes up with a fat fish.", "items": ["fish"] },
+        "failure": { "text": "Your line snaps." } }
+    ]
+  },
+  {
+    "id": "f_leaves", "kind": "forage", "weight": 0.8,
+    "zones": ["forest", "meadow", "field", "jungle", "deepForest"],
+    "title": "Medicinal Leaves",
+    "text": "Broad, ribbed leaves you might recognize from home.",
+    "choices": [
+      { "text": "Gather them", "check": { "stat": "survival", "skill": "medicine", "difficulty": 10 },
+        "success": { "text": "These will draw out venom and soothe wounds.", "items": ["plantain_leaves"] },
+        "failure": { "text": "You aren't sure what they are, so you leave them." } }
+    ]
+  },
+  {
+    "id": "f_shellfish", "kind": "forage", "weight": 1,
+    "zones": ["beach"],
+    "title": "Shellfish",
+    "text": "Shellfish cling to the rocks at the waterline.",
+    "choices": [
+      { "text": "Pry them loose", "check": { "stat": "survival", "difficulty": 8 },
+        "success": { "text": "A good handful.", "items": ["shellfish"] },
+        "failure": { "text": "The shells slice your fingers and you come away empty.", "health": -3 } }
+    ]
+  },
+  {
+    "id": "f_hollow", "kind": "forage", "weight": 0.8,
+    "zones": ["rocks", "mountain", "cliff"],
+    "title": "Hidden Hollow",
+    "text": "A dry hollow between the rocks: a perfect hiding spot, and someone thought so before you.",
+    "choices": [
+      { "text": "Search inside", "check": { "stat": "perception", "difficulty": 10 },
+        "success": { "text": "A stash! Water and bandages.", "items": ["water_flask", "bandages"] },
+        "failure": { "text": "Empty, apart from spiders." } }
+    ]
+  },
+  {
+    "id": "f_cornucopia_scraps", "kind": "forage", "weight": 1,
+    "zones": ["cornucopia", "island"],
+    "title": "Cornucopia Leftovers",
+    "text": "The horn has been picked over, but not completely.",
+    "choices": [
+      { "text": "Dig through the debris", "check": { "stat": "perception", "difficulty": 10 },
+        "success": { "text": "Under a collapsed crate: a bit of food and a roll of bandages.", "items": ["bread", "bandages"] },
+        "failure": { "text": "Empty crates and dried blood." } }
+    ]
+  },
+
+  {
+    "id": "g_freeze", "kind": "gamemaker", "weight": 1,
+    "title": "A Sudden Freeze",
+    "text": "The temperature plummets in minutes. Frost creeps across the ground and your breath turns to smoke.",
+    "choices": [
+      { "text": "Keep moving to stay warm", "check": { "stat": "endurance", "difficulty": 11 },
+        "success": { "text": "You jog in place until the freeze lifts as suddenly as it came." },
+        "failure": { "text": "The cold bites deep into your fingers and lungs.", "health": -10 } },
+      { "text": "Huddle and endure it", "check": { "stat": "willpower", "difficulty": 10 },
+        "success": { "text": "You curl up tight and wait it out.", "health": -3 },
+        "failure": { "text": "You shiver uncontrollably for hours.", "health": -10 } }
+    ]
+  },
+  {
+    "id": "herd_wolf_mutts", "kind": "herd", "mutt": "wolf_mutts",
+    "title": "Wolf Mutts",
+    "text": "The wolf mutts are all around you, huge and upright, eyes horribly human. The Cornucopia is the only high ground left.",
+    "choices": [
+      { "text": "Dash for the Cornucopia", "check": { "stat": "agility", "difficulty": 10 },
+        "success": { "text": "You sprint ahead of the snapping jaws, toward the golden horn.", "towardCenter": true },
+        "failure": { "text": "Claws rake your back as you run.", "health": -12, "towardCenter": true } },
+      { "text": "Turn and fight", "success": { "text": "You plant your feet and face them.", "mutt": "wolf_mutts" } }
+    ]
+  },
+  {
+    "id": "herd_lizard_mutts", "kind": "herd", "mutt": "lizard_mutts",
+    "title": "Lizard Mutts",
+    "text": "Pale lizard-things swarm over the ground around you, hissing, smelling of roses and blood. The Cornucopia is the only ground they haven't taken.",
+    "choices": [
+      { "text": "Dash for the Cornucopia", "check": { "stat": "agility", "difficulty": 10 },
+        "success": { "text": "You leap the nearest and run.", "towardCenter": true },
+        "failure": { "text": "Teeth close on your calf as you run.", "health": -12, "towardCenter": true } },
+      { "text": "Turn and fight", "success": { "text": "You face the hissing tide.", "mutt": "lizard_mutts" } }
+    ]
+  },
+  {
+    "id": "herd_monkey_mutts", "kind": "herd", "mutt": "monkey_mutts",
+    "title": "The Troop",
+    "text": "Every branch and rock around you is crawling with orange monkeys, and they're coming down. Only the Cornucopia is clear.",
+    "choices": [
+      { "text": "Dash for the Cornucopia", "check": { "stat": "agility", "difficulty": 10 },
+        "success": { "text": "You run with your arms over your head.", "towardCenter": true },
+        "failure": { "text": "Claws catch you as you run.", "health": -12, "towardCenter": true } },
+      { "text": "Turn and fight", "success": { "text": "You put your back to a tree.", "mutt": "monkey_mutts" } }
+    ]
+  },
+  {
+    "id": "herd_boar_mutts", "kind": "herd", "mutt": "boar_mutts",
+    "title": "Razorbacks",
+    "text": "The ground shakes. Razorbacks crash through on every side, steel tusks lowered. The Cornucopia is the only place they won't go.",
+    "choices": [
+      { "text": "Dash for the Cornucopia", "check": { "stat": "agility", "difficulty": 10 },
+        "success": { "text": "You dodge a charge and sprint for the horn.", "towardCenter": true },
+        "failure": { "text": "A tusk rips your thigh as you run.", "health": -12, "towardCenter": true } },
+      { "text": "Turn and fight", "success": { "text": "You brace for the charge.", "mutt": "boar_mutts" } }
+    ]
+  },
+  {
+    "id": "herd_spider_mutts", "kind": "herd", "mutt": "spider_mutts",
+    "title": "Silk Spiders",
+    "text": "Silver threads glint between every tree and rock, and dog-sized spiders are dropping down them. The Cornucopia is the only clear ground.",
+    "choices": [
+      { "text": "Dash for the Cornucopia", "check": { "stat": "agility", "difficulty": 10 },
+        "success": { "text": "You tear through the webs and run.", "towardCenter": true },
+        "failure": { "text": "Fangs sink into your shoulder as you run.", "health": -12, "towardCenter": true } },
+      { "text": "Turn and fight", "success": { "text": "You swing at the nearest spider.", "mutt": "spider_mutts" } }
+    ]
+  }
+]

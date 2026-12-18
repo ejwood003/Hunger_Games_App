@@ -1,0 +1,31 @@
+{
+  "id": "games75",
+  "name": "The Clock Arena",
+  "summary": "A saltwater lake with the Cornucopia on an island at its center, a ring of beach, and a wall of jungle beyond. A lightning tree stands at twelve o'clock. Every hour, a new horror strikes a different wedge of the arena.",
+  "rows": [
+    "..JTJ..",
+    ".JBBBJ.",
+    "JBOOOBJ",
+    "JBOCOBJ",
+    "JBOOOBJ",
+    ".JBBBJ.",
+    "..JJJ.."
+  ],
+  "legend": {
+    "C": "island",
+    "O": "water",
+    "B": "beach",
+    "J": "jungle",
+    "T": "lightningTree"
+  },
+  "nightCold": 1,
+  "freshWater": false,
+  "startingOutfit": ["jumpsuit_75", "belt_75"],
+  "cornucopiaLoot": [
+    "trident", "wire_coil", "bow", "sword", "axe", "spear", "knife", "throwing_knives", "net",
+    "medkit", "bread", "dried_beef", "rope", "leather_vest"
+  ],
+  "herdMutt": "monkey_mutts",
+  "endgame": "fireAndFlood",
+  "mentors": { "12": "Haymitch" }
+}

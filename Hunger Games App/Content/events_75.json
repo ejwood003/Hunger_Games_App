@@ -1,0 +1,197 @@
+[
+  {
+    "id": "k75_lightning", "kind": "clock", "arenas": ["games75"], "hour": 12,
+    "title": "Twelve O'Clock: Lightning",
+    "text": "The sky over the jungle turns black. With a deafening crack, lightning strikes the tall tree at the arena's edge, again and again.",
+    "choices": [
+      { "text": "Get away from the tree", "check": { "stat": "agility", "difficulty": 10 },
+        "success": { "text": "You scramble clear as the next bolt splits the air behind you.", "flee": true },
+        "failure": { "text": "The strike throws you off your feet. Your ears ring and your hands are numb.", "health": -18, "flee": true } },
+      { "text": "Lie flat and watch it", "check": { "stat": "willpower", "difficulty": 11 },
+        "success": { "text": "You time it. Exactly twelve o'clock, then nothing. A weapon, if anyone could harness it.", "flag": "lightningSeen" },
+        "failure": { "text": "Panic wins. You bolt, stumbling, as sparks rain down.", "health": -10, "flee": true } }
+    ]
+  },
+  {
+    "id": "k75_bloodrain", "kind": "clock", "arenas": ["games75"], "hour": 1,
+    "title": "One O'Clock: Blood Rain",
+    "text": "Thick drops begin to fall from the canopy, warm and red and smelling of iron. It's blood.",
+    "choices": [
+      { "text": "Run for the beach", "check": { "stat": "agility", "difficulty": 10 },
+        "success": { "text": "You burst out of the trees, sticky and shaking, but clear of it.", "flee": true },
+        "failure": { "text": "You slip in it, blinded, and crash into a tree.", "health": -10, "flee": true } },
+      { "text": "Push through, eyes shut", "check": { "stat": "willpower", "difficulty": 10 },
+        "success": { "text": "It's only rain, you tell yourself. You almost believe it." },
+        "failure": { "text": "The smell gets into your head.", "health": -6, "status": "hallucinating", "statusTurns": 2 } }
+    ]
+  },
+  {
+    "id": "k75_fog", "kind": "clock", "arenas": ["games75"], "hour": 2,
+    "title": "Two O'Clock: The Fog",
+    "text": "A shimmering fog rolls through the jungle. Where it touches your skin, it blisters.",
+    "choices": [
+      { "text": "Run until you can't", "check": { "stat": "endurance", "difficulty": 11 },
+        "success": { "text": "You outrun the fog and stop at a wall you can't see. It stops there too.", "flee": true },
+        "failure": { "text": "The fog catches you. Your arms and face erupt in blisters and your legs go numb.", "health": -20, "status": "poisoned", "statusTurns": 3, "flee": true } },
+      { "text": "Dive into the water", "check": { "stat": "survival", "difficulty": 11 },
+        "success": { "text": "The salt water washes the poison off your skin. It stings like fire, then it stops.", "cure": true },
+        "failure": { "text": "You reach the water too late.", "health": -14, "status": "poisoned", "statusTurns": 2 } }
+    ]
+  },
+  {
+    "id": "k75_monkeys", "kind": "clock", "arenas": ["games75"], "hour": 3,
+    "title": "Three O'Clock: Monkeys",
+    "text": "Orange shapes gather in the branches above you. Dozens. They're all watching you.",
+    "choices": [
+      { "text": "Fight them", "success": { "text": "They drop out of the trees, shrieking.", "mutt": "monkey_mutts" } },
+      { "text": "Back slowly to the beach", "check": { "stat": "stealth", "difficulty": 12 },
+        "success": { "text": "You don't run. They don't follow. You reach the sand.", "flee": true },
+        "failure": { "text": "A branch snaps underfoot, and they pour down.", "mutt": "monkey_mutts" } }
+    ]
+  },
+  {
+    "id": "k75_jabberjays", "kind": "clock", "arenas": ["games75"], "hour": 4,
+    "title": "Four O'Clock: Jabberjays",
+    "text": "Black birds fill the trees and begin to scream, in the voices of people you love. They're being hurt.",
+    "choices": [
+      { "text": "Cover your ears and endure it", "check": { "stat": "willpower", "difficulty": 12 },
+        "success": { "text": "It isn't real. It isn't real. You hold on until the hour turns." },
+        "failure": { "text": "You tear at the trees, screaming back, until your hands bleed.", "health": -12, "status": "hallucinating", "statusTurns": 2 } },
+      { "text": "Run for the beach", "check": { "stat": "agility", "difficulty": 11 },
+        "success": { "text": "The screams cut off the moment you cross onto the sand.", "flee": true },
+        "failure": { "text": "There's a barrier at the wedge's edge. You hit it and stagger back into the screaming.", "health": -10 } }
+    ]
+  },
+  {
+    "id": "k75_insects", "kind": "clock", "arenas": ["games75"], "hour": 5,
+    "title": "Five O'Clock: Insects",
+    "text": "The leaves around you begin to crawl. A tide of red insects is pouring across the ground.",
+    "choices": [
+      { "text": "Climb above them", "check": { "stat": "agility", "skill": "climbing", "difficulty": 10 },
+        "success": { "text": "You cling to a branch while they pass beneath you in a hissing carpet." },
+        "failure": { "text": "They swarm up the trunk after you.", "health": -14, "flee": true } },
+      { "text": "Run for the water", "success": { "text": "You run, slapping at a hundred bites.", "health": -8, "flee": true } }
+    ]
+  },
+  {
+    "id": "k75_sand", "kind": "clock", "arenas": ["games75"], "hour": 6,
+    "title": "Six O'Clock: Sinking Sand",
+    "text": "The ground goes soft beneath you, and you sink to your knees in seconds.",
+    "choices": [
+      { "text": "Spread out and crawl free", "check": { "stat": "survival", "difficulty": 11 },
+        "success": { "text": "You stop struggling, lie flat, and inch your way out.", "flee": true },
+        "failure": { "text": "It takes everything you have to pull yourself out.", "health": -14, "hunger": -10, "flee": true } },
+      { "text": "Grab a vine and haul yourself up", "check": { "stat": "strength", "difficulty": 11 },
+        "success": { "text": "You drag yourself out by sheer force.", "flee": true },
+        "failure": { "text": "The vine snaps. You go under before you claw back up.", "health": -16, "flee": true } }
+    ]
+  },
+  {
+    "id": "k75_heat", "kind": "clock", "arenas": ["games75"], "hour": 7,
+    "title": "Seven O'Clock: The Heat",
+    "text": "The air in this wedge turns scorching. The sand burns through your shoes.",
+    "choices": [
+      { "text": "Push on through", "check": { "stat": "endurance", "difficulty": 11 },
+        "success": { "text": "You stagger out the far side, drenched in sweat.", "thirst": -15, "flee": true },
+        "failure": { "text": "You collapse for a moment before you crawl free.", "health": -12, "thirst": -25, "flee": true } }
+    ]
+  },
+  {
+    "id": "k75_lizards", "kind": "clock", "arenas": ["games75"], "hour": 8,
+    "title": "Eight O'Clock: Lizards",
+    "text": "Pale shapes slither out of the undergrowth, hissing. The air smells like roses.",
+    "choices": [
+      { "text": "Stand and fight", "success": { "text": "They come at you in a rush.", "mutt": "lizard_mutts" } },
+      { "text": "Flee to the beach", "check": { "stat": "agility", "difficulty": 12 },
+        "success": { "text": "You outrun them to the sand. They won't leave their wedge.", "flee": true },
+        "failure": { "text": "Claws catch your leg as you run.", "health": -14, "status": "bleeding", "statusTurns": 2, "flee": true } }
+    ]
+  },
+  {
+    "id": "k75_whirlpool", "kind": "clock", "arenas": ["games75"], "hour": 9,
+    "title": "Nine O'Clock: Undertow",
+    "text": "The water at this edge of the beach begins to churn, sucking at the sand under your feet.",
+    "choices": [
+      { "text": "Run inland", "check": { "stat": "agility", "difficulty": 10 },
+        "success": { "text": "You get clear before the beach collapses into the water.", "flee": true },
+        "failure": { "text": "It drags you under and spits you out half-drowned.", "health": -16, "flee": true } }
+    ]
+  },
+  {
+    "id": "k75_wave", "kind": "clock", "arenas": ["games75"], "hour": 10,
+    "title": "Ten O'Clock: The Wave",
+    "text": "A roar from the jungle. A wall of water rises above the trees and comes crashing down toward the beach.",
+    "choices": [
+      { "text": "Climb a tree", "check": { "stat": "agility", "skill": "climbing", "difficulty": 11 },
+        "success": { "text": "You cling to the trunk as the wave smashes past below you.", "reveal": true },
+        "failure": { "text": "The wave tears you loose and throws you onto the beach.", "health": -18, "flee": true } },
+      { "text": "Brace yourself", "check": { "stat": "strength", "difficulty": 12 },
+        "success": { "text": "It hammers you, but you hold on.", "health": -6 },
+        "failure": { "text": "The wave picks you up like a doll.", "health": -20, "flee": true } }
+    ]
+  },
+  {
+    "id": "k75_thorns", "kind": "clock", "arenas": ["games75"], "hour": 11,
+    "title": "Eleven O'Clock: Thorns",
+    "text": "Vines burst from the ground around you, armed with thorns as long as fingers, and begin to close in.",
+    "choices": [
+      { "text": "Cut your way out", "requires": { "itemTag": "blade" }, "check": { "stat": "strength", "difficulty": 10 },
+        "success": { "text": "You hack through and stumble free.", "flee": true },
+        "failure": { "text": "You get out, but the thorns take their price.", "health": -12, "status": "bleeding", "statusTurns": 2, "flee": true } },
+      { "text": "Squeeze through a gap", "check": { "stat": "agility", "difficulty": 12 },
+        "success": { "text": "You twist through the closing gap just in time.", "flee": true },
+        "failure": { "text": "The thorns rip into you.", "health": -16, "status": "bleeding", "statusTurns": 2, "flee": true } }
+    ]
+  },
+  {
+    "id": "s75_spin", "kind": "setpiece", "arenas": ["games75"], "day": 3, "turn": 1,
+    "global": {
+      "announce": "A grinding sound fills the arena. The Cornucopia island is spinning, faster and faster, flinging tributes into the water.",
+      "zones": ["island", "beach"]
+    },
+    "title": "The Spinning Island",
+    "text": "The ground lurches. Everything is spinning.",
+    "choices": [
+      { "text": "Hold on to something", "check": { "stat": "strength", "difficulty": 11 },
+        "success": { "text": "You cling on until it stops, sick and dizzy, but you know where you are." },
+        "failure": { "text": "You're flung into the water and come up somewhere else, with no idea which way is twelve.", "health": -8, "flee": true } }
+    ]
+  },
+  {
+    "id": "e75_spile", "kind": "encounter", "arenas": ["games75"], "weight": 2, "once": true,
+    "zones": ["jungle"],
+    "title": "Thirst",
+    "text": "The lake is salt. Your lips are cracking. But the trees here are thick with sap.",
+    "choices": [
+      { "text": "Whittle a tap from a hollow reed", "check": { "stat": "craftsmanship", "difficulty": 10 },
+        "success": { "text": "It's crude, but when you hammer it into a trunk, water runs out.", "items": ["spile"], "thirst": 30 },
+        "failure": { "text": "The reed splits. You suck at the bark and get a few bitter drops.", "thirst": 5 } },
+      { "text": "Dig for water", "check": { "stat": "survival", "difficulty": 12 },
+        "success": { "text": "A little fresh water seeps into the hole.", "thirst": 25 },
+        "failure": { "text": "Salt, all the way down." } }
+    ]
+  },
+  {
+    "id": "e75_tick", "kind": "encounter", "arenas": ["games75"], "weight": 1, "once": true, "minDay": 2,
+    "zones": ["beach"],
+    "title": "Tick, Tock",
+    "text": "From the beach you can watch the horrors start and stop. Lightning. Then rain. Then fog. Always in the same order.",
+    "choices": [
+      { "text": "Work out the pattern", "check": { "stat": "intelligence", "difficulty": 11 },
+        "success": { "text": "Tick, tock. It's a clock. Twelve wedges, a horror every hour, and the lightning always at twelve.", "flag": "clockUnderstood" },
+        "failure": { "text": "There's a pattern, you're sure of it, but it slips away from you." } }
+    ]
+  },
+  {
+    "id": "e75_conch", "kind": "encounter", "arenas": ["games75"], "weight": 0.8,
+    "zones": ["beach"],
+    "title": "Shells",
+    "text": "The sand is littered with shells, and something glints at the waterline.",
+    "choices": [
+      { "text": "Search the waterline", "check": { "stat": "perception", "difficulty": 10 },
+        "success": { "text": "A coil of fine wire, washed up from the Cornucopia.", "items": ["wire_coil"] },
+        "failure": { "text": "Just a bottle cap." } },
+      { "text": "Gather shellfish", "success": { "text": "You pry a handful of shellfish off the rocks.", "items": ["shellfish"] } }
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "gx_firestorm", "kind": "gimmick", "arenas": ["generated"], "once": true,
+    "global": {
+      "announce": "The sky turns orange. A wall of Gamemaker fire is sweeping across the arena.",
+      "npcDeaths": 1, "cause": "the firestorm"
+    },
+    "title": "Firestorm",
+    "text": "Smoke rolls toward you, and behind it, flames taller than the trees.",
+    "choices": [
+      { "text": "Run ahead of the fire", "check": { "stat": "agility", "difficulty": 11 },
+        "success": { "text": "You outrun the flames, lungs screaming, and collapse somewhere clear.", "flee": true, "health": -4 },
+        "failure": { "text": "The fire catches your leg before you break free.", "health": -16, "flee": true } },
+      { "text": "Dig in low and let it pass over", "check": { "stat": "survival", "difficulty": 12 },
+        "success": { "text": "You scrape a hollow in the dirt and press your face into it. The fire roars past.", "health": -6 },
+        "failure": { "text": "The heat is unbearable.", "health": -20 } }
+    ]
+  },
+  {
+    "id": "gx_flood", "kind": "gimmick", "arenas": ["generated"], "once": true,
+    "global": {
+      "announce": "A roar like a train. The Gamemakers have opened the floodgates, and a wall of water is tearing through the low ground.",
+      "npcDeaths": 1, "cause": "the flash flood"
+    },
+    "title": "Flash Flood",
+    "text": "Brown water surges toward you, carrying branches and worse.",
+    "choices": [
+      { "text": "Climb something tall", "check": { "stat": "agility", "skill": "climbing", "difficulty": 11 },
+        "success": { "text": "You haul yourself up and cling there while the flood thunders past below." },
+        "failure": { "text": "The water rips you loose and rolls you over and over.", "health": -14, "flee": true } },
+      { "text": "Swim with it", "check": { "stat": "endurance", "skill": "swimming", "difficulty": 11 },
+        "success": { "text": "You ride the current until it spits you out, bruised but breathing.", "health": -4, "flee": true },
+        "failure": { "text": "You go under, again and again.", "health": -18, "flee": true } }
+    ]
+  },
+  {
+    "id": "gx_freeze", "kind": "gimmick", "arenas": ["generated"], "once": true,
+    "global": {
+      "announce": "The temperature drops like a stone. Frost spreads across the arena in minutes. Tonight will be brutal.",
+      "flag": "freezingNight", "npcDeaths": 1, "cause": "the cold"
+    },
+    "title": "The Freeze",
+    "text": "Your breath smokes. Your fingers are already going numb."
+  },
+  {
+    "id": "gx_fog", "kind": "gimmick", "arenas": ["generated"], "once": true,
+    "global": {
+      "announce": "A shimmering fog rolls in from the edges of the arena. Where it touches skin, blisters rise.",
+      "npcDeaths": 1, "cause": "the poison fog"
+    },
+    "title": "Poison Fog",
+    "text": "The fog is coming toward you, faster than walking pace.",
+    "choices": [
+      { "text": "Run", "check": { "stat": "endurance", "difficulty": 11 },
+        "success": { "text": "You run until the fog thins and stops, just behind you.", "flee": true },
+        "failure": { "text": "It catches you. Your skin bubbles where it touches.", "health": -12, "status": "poisoned", "statusTurns": 2, "flee": true } },
+      { "text": "Cover your face and push through", "check": { "stat": "willpower", "difficulty": 12 },
+        "success": { "text": "You come out the far side gasping, skin blistered.", "health": -8 },
+        "failure": { "text": "You lose your way in it.", "health": -16, "status": "poisoned", "statusTurns": 3 } }
+    ]
+  },
+  {
+    "id": "gx_quake", "kind": "gimmick", "arenas": ["generated"], "once": true,
+    "global": {
+      "announce": "The ground heaves. An earthquake rolls through the arena, and somewhere a cliff gives way with a roar.",
+      "npcDeaths": 1, "cause": "the earthquake"
+    },
+    "title": "Earthquake",
+    "text": "The ground bucks under your feet. Trees crash down around you.",
+    "choices": [
+      { "text": "Throw yourself flat", "check": { "stat": "perception", "difficulty": 10 },
+        "success": { "text": "You spot open ground and dive for it. Everything falls somewhere else." },
+        "failure": { "text": "Something heavy comes down on your back.", "health": -14 } },
+      { "text": "Run for open ground", "check": { "stat": "agility", "difficulty": 11 },
+        "success": { "text": "You weave between falling trunks and burst into the open.", "flee": true },
+        "failure": { "text": "A branch clips you as you run.", "health": -10, "flee": true } }
+    ]
+  },
+  {
+    "id": "gx_lava", "kind": "gimmick", "arenas": ["generated"], "once": true,
+    "global": {
+      "announce": "A deep rumble, and the smell of sulfur. Somewhere in the arena, the ground is melting.",
+      "flag": "lavaField"
+    },
+    "title": "Lava Field",
+    "text": "The air shimmers with heat. Part of the arena is gone for good."
+  },
+  {
+    "id": "gx_feast", "kind": "gimmick", "arenas": ["generated"], "once": true,
+    "global": {
+      "announce": "Trumpets. \"Tributes! At dawn, a feast at the Cornucopia. Each of you needs something desperately.\" The table rises at the center of the arena."
+    },
+    "title": "The Feast",
+    "text": "A table piled with packs, one marked with your district number. Everyone left alive knows exactly where it is.",
+    "choices": [
+      { "text": "Go for your pack", "check": { "stat": "agility", "difficulty": 11 },
+        "success": { "text": "You dart in, snatch your pack, and run. Inside: medicine and food.", "items": ["medkit", "bread"], "sponsor": 4 },
+        "failure": { "text": "You grab your pack, but someone was waiting.", "items": ["medkit"], "ambush": true } },
+      { "text": "Stay away; it's a trap", "success": { "text": "You stay hidden and listen to the screams from the Cornucopia." } }
+    ]
+  },
+  {
+    "id": "gx_rulechange", "kind": "gimmick", "arenas": ["generated"], "once": true,
+    "global": {
+      "announce": "Trumpets. \"Attention, tributes. A rule change: two tributes from the same district may be crowned victors, if they are the last two alive.\"",
+      "flag": "ruleChange"
+    },
+    "title": "A Rule Change",
+    "text": "Two victors. If your district partner is still out there, everything just changed."
+  }
+]

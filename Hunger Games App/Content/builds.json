@@ -1,0 +1,229 @@
+[
+  {
+    "id": "d1_showpiece", "district": 1, "name": "Golden Showpiece",
+    "summary": "Raised for the cameras. Dazzles sponsors and allies alike, and knows enough steel to back it up.",
+    "stats": { "strength": 6, "agility": 6, "endurance": 5, "charisma": 9, "stealth": 4, "perception": 5, "survival": 3, "intelligence": 6, "willpower": 5, "craftsmanship": 6 },
+    "proficiencies": { "sword": "trained", "knife": "trained" }
+  },
+  {
+    "id": "d1_academy", "district": 1, "name": "Academy Blade",
+    "summary": "A product of District 1's illegal training academy. Fast, fierce, and very hard to frighten.",
+    "stats": { "strength": 8, "agility": 7, "endurance": 7, "charisma": 6, "stealth": 3, "perception": 6, "survival": 3, "intelligence": 4, "willpower": 7, "craftsmanship": 4 },
+    "proficiencies": { "sword": "expert", "spear": "trained" }
+  },
+  {
+    "id": "d1_jeweler", "district": 1, "name": "Gem Cutter",
+    "summary": "Steady hands and a jeweler's eye. Precise with a blade and deadly at range.",
+    "stats": { "strength": 5, "agility": 6, "endurance": 5, "charisma": 6, "stealth": 5, "perception": 8, "survival": 4, "intelligence": 6, "willpower": 5, "craftsmanship": 5 },
+    "proficiencies": { "knife": "expert", "bow": "trained" }
+  },
+
+  {
+    "id": "d2_vanguard", "district": 2, "name": "Career Vanguard",
+    "summary": "Built like a Peacekeeper and trained since childhood. Wins fights by walking straight through them.",
+    "stats": { "strength": 9, "agility": 6, "endurance": 8, "charisma": 5, "stealth": 3, "perception": 5, "survival": 3, "intelligence": 4, "willpower": 8, "craftsmanship": 4 },
+    "proficiencies": { "sword": "expert", "mace": "trained", "unarmed": "trained" }
+  },
+  {
+    "id": "d2_knifethrower", "district": 2, "name": "Knife Thrower",
+    "summary": "Quick, watchful, and never without a blade to throw. Rarely misses.",
+    "stats": { "strength": 5, "agility": 8, "endurance": 5, "charisma": 5, "stealth": 6, "perception": 8, "survival": 4, "intelligence": 5, "willpower": 5, "craftsmanship": 4 },
+    "proficiencies": { "knife": "expert", "spear": "trained" }
+  },
+  {
+    "id": "d2_quarry", "district": 2, "name": "Quarry Hauler",
+    "summary": "Years hauling stone from the mountain. Slow to tire and slower to fall.",
+    "stats": { "strength": 8, "agility": 4, "endurance": 9, "charisma": 4, "stealth": 3, "perception": 5, "survival": 5, "intelligence": 5, "willpower": 7, "craftsmanship": 5 },
+    "proficiencies": { "mace": "expert", "unarmed": "trained", "climbing": "trained" }
+  },
+
+  {
+    "id": "d3_electrician", "district": 3, "name": "Electrician",
+    "summary": "Thinks in circuits. Can turn wire and patience into the deadliest trap in the arena.",
+    "stats": { "strength": 3, "agility": 5, "endurance": 4, "charisma": 5, "stealth": 6, "perception": 6, "survival": 4, "intelligence": 10, "willpower": 5, "craftsmanship": 7 },
+    "proficiencies": { "snares": "expert", "knife": "trained" }
+  },
+  {
+    "id": "d3_trapmaker", "district": 3, "name": "Trap Maker",
+    "summary": "Quiet and clever. Prefers the enemy walk into something they never saw.",
+    "stats": { "strength": 4, "agility": 5, "endurance": 5, "charisma": 4, "stealth": 7, "perception": 6, "survival": 5, "intelligence": 8, "willpower": 4, "craftsmanship": 7 },
+    "proficiencies": { "snares": "expert", "nets": "trained" }
+  },
+  {
+    "id": "d3_factory", "district": 3, "name": "Factory Kid",
+    "summary": "Grew up on the assembly line. Good at a little of everything.",
+    "stats": { "strength": 5, "agility": 6, "endurance": 6, "charisma": 6, "stealth": 5, "perception": 6, "survival": 4, "intelligence": 7, "willpower": 5, "craftsmanship": 5 },
+    "proficiencies": { "knife": "trained", "climbing": "trained" }
+  },
+
+  {
+    "id": "d4_netcaster", "district": 4, "name": "Netcaster",
+    "summary": "Golden, charming, lethal with a trident and a net. At home in any water.",
+    "stats": { "strength": 7, "agility": 7, "endurance": 6, "charisma": 8, "stealth": 4, "perception": 6, "survival": 5, "intelligence": 4, "willpower": 4, "craftsmanship": 4 },
+    "proficiencies": { "trident": "expert", "nets": "expert", "swimming": "expert" }
+  },
+  {
+    "id": "d4_diver", "district": 4, "name": "Pearl Diver",
+    "summary": "Holds a breath longer than anyone alive. Agile, tireless, and slippery.",
+    "stats": { "strength": 5, "agility": 8, "endurance": 8, "charisma": 5, "stealth": 6, "perception": 5, "survival": 6, "intelligence": 4, "willpower": 4, "craftsmanship": 4 },
+    "proficiencies": { "swimming": "expert", "spear": "trained", "knife": "trained" }
+  },
+  {
+    "id": "d4_hookmaker", "district": 4, "name": "Hook Maker",
+    "summary": "Can fashion a fishhook from anything and patch a wound with a smile. A survivor.",
+    "stats": { "strength": 4, "agility": 4, "endurance": 5, "charisma": 6, "stealth": 5, "perception": 6, "survival": 7, "intelligence": 6, "willpower": 6, "craftsmanship": 6 },
+    "proficiencies": { "swimming": "expert", "nets": "trained", "medicine": "trained" }
+  },
+
+  {
+    "id": "d5_fox", "district": 5, "name": "Sly Fox",
+    "summary": "Never fights if outthinking will do. Steals from the Careers and vanishes.",
+    "stats": { "strength": 3, "agility": 7, "endurance": 5, "charisma": 3, "stealth": 9, "perception": 7, "survival": 6, "intelligence": 9, "willpower": 3, "craftsmanship": 3 },
+    "proficiencies": { "knife": "trained", "climbing": "trained" }
+  },
+  {
+    "id": "d5_lineworker", "district": 5, "name": "Line Worker",
+    "summary": "Climbs power pylons in any weather. Fearless at height and handy with an axe.",
+    "stats": { "strength": 6, "agility": 6, "endurance": 7, "charisma": 4, "stealth": 4, "perception": 6, "survival": 5, "intelligence": 6, "willpower": 6, "craftsmanship": 5 },
+    "proficiencies": { "climbing": "expert", "axe": "trained" }
+  },
+  {
+    "id": "d5_damrunner", "district": 5, "name": "Dam Runner",
+    "summary": "Runs messages across the great dam. Quick on land and comfortable in water.",
+    "stats": { "strength": 5, "agility": 8, "endurance": 7, "charisma": 4, "stealth": 6, "perception": 6, "survival": 5, "intelligence": 5, "willpower": 5, "craftsmanship": 4 },
+    "proficiencies": { "swimming": "trained", "spear": "trained" }
+  },
+
+  {
+    "id": "d6_railrunner", "district": 6, "name": "Rail Runner",
+    "summary": "Hops freight trains for fun. Nobody in the arena can catch you.",
+    "stats": { "strength": 5, "agility": 9, "endurance": 8, "charisma": 4, "stealth": 6, "perception": 5, "survival": 5, "intelligence": 4, "willpower": 5, "craftsmanship": 4 },
+    "proficiencies": { "unarmed": "trained", "climbing": "trained" }
+  },
+  {
+    "id": "d6_mechanic", "district": 6, "name": "Hovercraft Mechanic",
+    "summary": "Can build or fix almost anything. Wields a wrench like a mace.",
+    "stats": { "strength": 6, "agility": 5, "endurance": 6, "charisma": 4, "stealth": 4, "perception": 5, "survival": 4, "intelligence": 7, "willpower": 5, "craftsmanship": 9 },
+    "proficiencies": { "mace": "trained", "snares": "trained" }
+  },
+  {
+    "id": "d6_medic", "district": 6, "name": "Depot Medic",
+    "summary": "Patched up crushed hands at the rail depot. Keeps allies alive.",
+    "stats": { "strength": 4, "agility": 5, "endurance": 6, "charisma": 6, "stealth": 5, "perception": 6, "survival": 6, "intelligence": 7, "willpower": 6, "craftsmanship": 4 },
+    "proficiencies": { "medicine": "expert", "knife": "trained" }
+  },
+
+  {
+    "id": "d7_lumberjack", "district": 7, "name": "Lumberjack",
+    "summary": "Swings an axe all day and smiles while doing it. Nobody's fool.",
+    "stats": { "strength": 8, "agility": 6, "endurance": 7, "charisma": 4, "stealth": 5, "perception": 5, "survival": 6, "intelligence": 4, "willpower": 7, "craftsmanship": 3 },
+    "proficiencies": { "axe": "expert", "climbing": "trained" }
+  },
+  {
+    "id": "d7_climber", "district": 7, "name": "Treetop Climber",
+    "summary": "Tops trees for the logging crews. The canopy is a second home.",
+    "stats": { "strength": 5, "agility": 8, "endurance": 5, "charisma": 4, "stealth": 7, "perception": 7, "survival": 6, "intelligence": 5, "willpower": 4, "craftsmanship": 4 },
+    "proficiencies": { "climbing": "expert", "axe": "trained" }
+  },
+  {
+    "id": "d7_woodsman", "district": 7, "name": "Woodsman",
+    "summary": "Knows every root, mushroom, and game trail. The forest feeds those who listen.",
+    "stats": { "strength": 6, "agility": 5, "endurance": 6, "charisma": 4, "stealth": 5, "perception": 6, "survival": 8, "intelligence": 5, "willpower": 5, "craftsmanship": 5 },
+    "proficiencies": { "axe": "trained", "snares": "trained" }
+  },
+
+  {
+    "id": "d8_weaver", "district": 8, "name": "Weaver",
+    "summary": "Thread, rope, and net: if it can be woven, you can make it, and catch something with it.",
+    "stats": { "strength": 4, "agility": 6, "endurance": 5, "charisma": 6, "stealth": 6, "perception": 6, "survival": 5, "intelligence": 6, "willpower": 5, "craftsmanship": 6 },
+    "proficiencies": { "nets": "expert", "medicine": "trained" }
+  },
+  {
+    "id": "d8_rebel", "district": 8, "name": "Factory Rebel",
+    "summary": "Organizes walkouts on the factory floor. Stubborn, persuasive, and scrappy.",
+    "stats": { "strength": 6, "agility": 6, "endurance": 6, "charisma": 7, "stealth": 5, "perception": 5, "survival": 4, "intelligence": 5, "willpower": 7, "craftsmanship": 4 },
+    "proficiencies": { "knife": "trained", "unarmed": "trained" }
+  },
+  {
+    "id": "d8_dyer", "district": 8, "name": "Dye Chemist",
+    "summary": "Mixes dyes, and poisons, from plants. Knows exactly which berries kill.",
+    "stats": { "strength": 3, "agility": 5, "endurance": 5, "charisma": 5, "stealth": 6, "perception": 6, "survival": 7, "intelligence": 8, "willpower": 4, "craftsmanship": 6 },
+    "proficiencies": { "medicine": "expert", "blowgun": "trained" }
+  },
+
+  {
+    "id": "d9_harvester", "district": 9, "name": "Harvester",
+    "summary": "Swung a sickle through grain fields from dawn to dusk. Strong and enduring.",
+    "stats": { "strength": 7, "agility": 5, "endurance": 8, "charisma": 4, "stealth": 4, "perception": 5, "survival": 7, "intelligence": 4, "willpower": 6, "craftsmanship": 5 },
+    "proficiencies": { "sickle": "expert", "unarmed": "trained" }
+  },
+  {
+    "id": "d9_millhand", "district": 9, "name": "Mill Hand",
+    "summary": "Hauls sacks at the grain mill. Steady, likable, and hard to rattle.",
+    "stats": { "strength": 6, "agility": 5, "endurance": 7, "charisma": 6, "stealth": 4, "perception": 5, "survival": 6, "intelligence": 5, "willpower": 6, "craftsmanship": 5 },
+    "proficiencies": { "sickle": "trained", "mace": "trained" }
+  },
+  {
+    "id": "d9_scout", "district": 9, "name": "Field Scout",
+    "summary": "Chases crows from the fields. Low to the ground, sharp-eyed, and quiet.",
+    "stats": { "strength": 4, "agility": 7, "endurance": 6, "charisma": 4, "stealth": 8, "perception": 7, "survival": 7, "intelligence": 5, "willpower": 4, "craftsmanship": 3 },
+    "proficiencies": { "sickle": "trained", "snares": "trained" }
+  },
+
+  {
+    "id": "d10_herder", "district": 10, "name": "Herder",
+    "summary": "Drives cattle across open range. Good with a rope and a knife.",
+    "stats": { "strength": 7, "agility": 5, "endurance": 7, "charisma": 5, "stealth": 4, "perception": 6, "survival": 7, "intelligence": 4, "willpower": 6, "craftsmanship": 4 },
+    "proficiencies": { "nets": "trained", "knife": "trained" }
+  },
+  {
+    "id": "d10_butcher", "district": 10, "name": "Butcher",
+    "summary": "Brutal strength and a cleaver's precision. Not squeamish about anything.",
+    "stats": { "strength": 9, "agility": 4, "endurance": 8, "charisma": 3, "stealth": 3, "perception": 5, "survival": 6, "intelligence": 4, "willpower": 7, "craftsmanship": 6 },
+    "proficiencies": { "knife": "expert", "axe": "trained" }
+  },
+  {
+    "id": "d10_vet", "district": 10, "name": "Animal Doctor",
+    "summary": "Has delivered calves in blizzards. Calm hands, kind words, sharp eyes.",
+    "stats": { "strength": 4, "agility": 5, "endurance": 5, "charisma": 7, "stealth": 5, "perception": 7, "survival": 6, "intelligence": 7, "willpower": 5, "craftsmanship": 4 },
+    "proficiencies": { "medicine": "expert", "snares": "trained" }
+  },
+
+  {
+    "id": "d11_orchard", "district": 11, "name": "Orchard Climber",
+    "summary": "Flits through the tallest trees in the orchards. Almost impossible to catch or see.",
+    "stats": { "strength": 3, "agility": 9, "endurance": 5, "charisma": 6, "stealth": 9, "perception": 7, "survival": 8, "intelligence": 4, "willpower": 2, "craftsmanship": 2 },
+    "proficiencies": { "climbing": "expert", "medicine": "trained" }
+  },
+  {
+    "id": "d11_fieldhand", "district": 11, "name": "Field Hand",
+    "summary": "A giant from the harvest fields. Says little, and hits like a falling tree.",
+    "stats": { "strength": 10, "agility": 5, "endurance": 9, "charisma": 3, "stealth": 4, "perception": 5, "survival": 7, "intelligence": 3, "willpower": 6, "craftsmanship": 3 },
+    "proficiencies": { "unarmed": "expert", "sickle": "trained" }
+  },
+  {
+    "id": "d11_herbalist", "district": 11, "name": "Herbalist",
+    "summary": "Grew up among medicinal gardens. Can find food and medicine almost anywhere.",
+    "stats": { "strength": 4, "agility": 5, "endurance": 6, "charisma": 6, "stealth": 5, "perception": 6, "survival": 9, "intelligence": 6, "willpower": 5, "craftsmanship": 3 },
+    "proficiencies": { "medicine": "expert", "sickle": "trained" }
+  },
+
+  {
+    "id": "d12_hunter", "district": 12, "name": "Seam Hunter",
+    "summary": "Hunts illegally beyond the fence. Deadly with a bow, at home in the woods.",
+    "stats": { "strength": 5, "agility": 7, "endurance": 6, "charisma": 3, "stealth": 7, "perception": 9, "survival": 8, "intelligence": 3, "willpower": 5, "craftsmanship": 2 },
+    "proficiencies": { "bow": "expert", "snares": "trained", "climbing": "trained" }
+  },
+  {
+    "id": "d12_baker", "district": 12, "name": "Baker's Son",
+    "summary": "Hauls flour sacks and wrestles. Has a gift for words that could win a nation.",
+    "stats": { "strength": 8, "agility": 4, "endurance": 7, "charisma": 9, "stealth": 3, "perception": 4, "survival": 4, "intelligence": 5, "willpower": 6, "craftsmanship": 5 },
+    "proficiencies": { "unarmed": "expert", "knife": "trained" }
+  },
+  {
+    "id": "d12_miner", "district": 12, "name": "Coal Miner",
+    "summary": "Has worked the mines since twelve. Tough, wry, and very hard to kill.",
+    "stats": { "strength": 7, "agility": 5, "endurance": 8, "charisma": 4, "stealth": 4, "perception": 5, "survival": 5, "intelligence": 6, "willpower": 7, "craftsmanship": 4 },
+    "proficiencies": { "axe": "trained", "mace": "trained" }
+  }
+]

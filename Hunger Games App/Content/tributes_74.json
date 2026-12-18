@@ -1,0 +1,20 @@
+[
+  { "id": "marvel", "name": "Marvel", "district": 1, "gender": "male", "buildID": "d1_academy", "weapon": "spear", "fate": 0.55,
+    "bio": "District 1's spear-thrower. Arrogant and dangerous." },
+  { "id": "glimmer", "name": "Glimmer", "district": 1, "gender": "female", "buildID": "d1_showpiece", "weapon": "bow", "fate": 0.4,
+    "bio": "Beautiful, vain, and armed with a bow she can't quite use." },
+  { "id": "cato", "name": "Cato", "district": 2, "gender": "male", "buildID": "d2_vanguard", "weapon": "sword", "fate": 0.93,
+    "bio": "The strongest Career. Brutal, trained, and terrifying." },
+  { "id": "clove", "name": "Clove", "district": 2, "gender": "female", "buildID": "d2_knifethrower", "weapon": "throwing_knives", "fate": 0.75,
+    "bio": "Never misses with a knife. Enjoys her work." },
+  { "id": "foxface", "name": "Foxface", "district": 5, "gender": "female", "buildID": "d5_fox", "fate": 0.82,
+    "bio": "Clever and elusive. Steals what she needs and is gone before you see her." },
+  { "id": "thresh", "name": "Thresh", "district": 11, "gender": "male", "buildID": "d11_fieldhand", "weapon": "sickle", "fate": 0.86,
+    "bio": "A giant who keeps to the wheat field and owes nobody anything." },
+  { "id": "rue", "name": "Rue", "district": 11, "gender": "female", "buildID": "d11_orchard", "fate": 0.5,
+    "bio": "Small, quick, and always in the treetops. Knows every plant.", "gives": ["plantain_leaves"] },
+  { "id": "peeta", "name": "Peeta Mellark", "district": 12, "gender": "male", "buildID": "d12_baker", "weapon": "knife", "fate": 0.9,
+    "bio": "The baker's son. Strong, kind, and impossibly good with words." },
+  { "id": "katniss", "name": "Katniss Everdeen", "district": 12, "gender": "female", "buildID": "d12_hunter", "weapon": "bow", "fate": 0.96,
+    "bio": "The girl who volunteered. A hunter from the Seam." }
+]

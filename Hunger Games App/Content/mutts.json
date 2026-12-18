@@ -1,0 +1,47 @@
+[
+  {
+    "id": "wolf_mutts", "name": "Wolf Mutt", "plural": "Wolf Mutts",
+    "health": 26, "damage": 8, "accuracy": 0.65, "agility": 7, "minCount": 2, "maxCount": 3,
+    "description": "Huge wolflike beasts that walk on their hind legs. Their eyes are horribly human."
+  },
+  {
+    "id": "monkey_mutts", "name": "Monkey Mutt", "plural": "Monkey Mutts",
+    "health": 14, "damage": 6, "accuracy": 0.65, "agility": 8, "minCount": 2, "maxCount": 3,
+    "description": "Orange-furred monkeys with razor claws pour down from the canopy."
+  },
+  {
+    "id": "squirrel_mutts", "name": "Golden Squirrel", "plural": "Golden Squirrels",
+    "health": 7, "damage": 4, "accuracy": 0.65, "agility": 9, "minCount": 3, "maxCount": 4,
+    "description": "Fluffy golden squirrels with needle teeth. They hunt in packs and eat meat."
+  },
+  {
+    "id": "bird_mutts", "name": "Candy-Pink Bird", "plural": "Candy-Pink Birds",
+    "health": 10, "damage": 6, "accuracy": 0.6, "agility": 9, "minCount": 2, "maxCount": 3,
+    "description": "Pretty pink birds with long, stiletto-sharp beaks dive at your throat."
+  },
+  {
+    "id": "lizard_mutts", "name": "Lizard Mutt", "plural": "Lizard Mutts",
+    "health": 22, "damage": 7, "accuracy": 0.6, "agility": 6, "minCount": 2, "maxCount": 3,
+    "description": "Pale, hissing lizard-things that smell of roses and blood."
+  },
+  {
+    "id": "porcupine_mutt", "name": "Giant Porcupine", "plural": "Giant Porcupines",
+    "health": 45, "damage": 9, "accuracy": 0.55, "agility": 3, "minCount": 1, "maxCount": 1,
+    "description": "A porcupine the size of a bear, its quills banded gold, silver, and bronze, every tip wet with poison."
+  },
+  {
+    "id": "ladybug_mutts", "name": "Ladybug Swarm", "plural": "Ladybug Swarms",
+    "health": 8, "damage": 5, "accuracy": 0.7, "agility": 6, "minCount": 2, "maxCount": 3,
+    "description": "Clouds of red-and-black ladybugs that latch onto skin and burst into stinging acid."
+  },
+  {
+    "id": "boar_mutts", "name": "Razorback", "plural": "Razorbacks",
+    "health": 28, "damage": 9, "accuracy": 0.6, "agility": 6, "minCount": 2, "maxCount": 3,
+    "description": "Bristling boars with steel-capped tusks and the dead eyes of sharks."
+  },
+  {
+    "id": "spider_mutts", "name": "Silk Spider", "plural": "Silk Spiders",
+    "health": 16, "damage": 6, "accuracy": 0.7, "agility": 8, "minCount": 3, "maxCount": 4,
+    "description": "Dog-sized spiders that drop on silver threads, fangs dripping."
+  }
+]

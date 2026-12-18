@@ -1,0 +1,18 @@
+[
+  { "id": "haymitch50", "name": "Haymitch Abernathy", "district": 12, "gender": "male", "buildID": "d12_miner", "weapon": "knife", "fate": 0.95,
+    "bio": "A sharp-tongued boy from the Seam who notices what everyone else misses." },
+  { "id": "maysilee", "name": "Maysilee Donner", "district": 12, "gender": "female", "buildID": "d12_baker", "weapon": "blowgun", "fate": 0.6,
+    "bio": "A merchant's daughter with a blowgun and a cool head. Better as an ally than an enemy.", "gives": ["plantain_leaves"] },
+  { "id": "wyatt", "name": "Wyatt Callow", "district": 12, "gender": "male", "buildID": "d12_miner", "fate": 0.2,
+    "bio": "A quiet boy from District 12 who calculates odds for a living." },
+  { "id": "louella", "name": "Louella McCoy", "district": 12, "gender": "female", "buildID": "d12_hunter", "fate": 0.15,
+    "bio": "Barely old enough to be reaped. She shouldn't be here." },
+  { "id": "ampert", "name": "Ampert Latier", "district": 3, "gender": "male", "buildID": "d3_electrician", "fate": 0.45,
+    "bio": "Beetee's son. Brilliant with wires and anything that hums." },
+  { "id": "silka", "name": "Silka Sharp", "district": 1, "gender": "female", "buildID": "d1_academy", "weapon": "axe", "fate": 0.9,
+    "bio": "The deadliest Career of the Quell, with an axe and a long memory." },
+  { "id": "panache", "name": "Panache Barker", "district": 1, "gender": "male", "buildID": "d1_showpiece", "weapon": "sword", "fate": 0.7,
+    "bio": "A swaggering Career who loves an audience." },
+  { "id": "maritte", "name": "Maritte", "district": 4, "gender": "female", "buildID": "d4_netcaster", "weapon": "trident", "fate": 0.6,
+    "bio": "A District 4 Career who handles a trident like it's part of her arm." }
+]

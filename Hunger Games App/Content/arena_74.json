@@ -1,0 +1,38 @@
+{
+  "id": "games74",
+  "name": "The Forest Arena",
+  "summary": "A plain of hard-packed dirt around the Cornucopia, a pine forest that runs to the edges, a lake to the west, a wheat field to the east, and rocky hills to the southeast.",
+  "rows": [
+    "..DDFFFDD..",
+    ".DDFFFSFDD.",
+    "DDFFFFSFFDD",
+    "DFFPPPSPFFW",
+    "FFPPPPPSPFW",
+    "LLFPPCPSPWW",
+    "LLFPPPPSPFW",
+    "DFFFPPPSFFR",
+    "DDFFFFSFFRR",
+    ".DDFFSFFRR.",
+    "..DDDSDDR.."
+  ],
+  "legend": {
+    "C": "cornucopia",
+    "P": "plain",
+    "F": "forest",
+    "D": "deepForest",
+    "L": "lake",
+    "S": "stream",
+    "W": "field",
+    "R": "rocks"
+  },
+  "nightCold": 4,
+  "freshWater": true,
+  "startingOutfit": ["jacket_74", "boots_74"],
+  "cornucopiaLoot": [
+    "bow", "spear", "sword", "throwing_knives", "knife", "axe", "mace", "net",
+    "sleeping_bag", "medkit", "iodine", "night_glasses", "bread", "dried_beef",
+    "water_flask", "rope", "leather_vest"
+  ],
+  "herdMutt": "wolf_mutts",
+  "mentors": { "12": "Haymitch", "4": "Finnick", "11": "Chaff", "7": "Johanna" }
+}

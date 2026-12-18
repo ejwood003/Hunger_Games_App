@@ -1,0 +1,161 @@
+[
+  {
+    "id": "s50_flowers", "kind": "setpiece", "arenas": ["games50"], "day": 1, "turn": 2,
+    "global": {
+      "announce": "Across the meadow, tributes who stopped to smell the flowers are dropping where they stand. The perfume is poison.",
+      "npcDeaths": 2, "cause": "poisoned flowers",
+      "zones": ["meadow"]
+    },
+    "title": "Sweet Perfume",
+    "text": "The flowers around you open all at once, and the air turns thick and sweet. Your head swims.",
+    "choices": [
+      { "text": "Cover your face and get out of the meadow", "check": { "stat": "endurance", "difficulty": 10 },
+        "success": { "text": "You hold your breath until your lungs burn, and stagger clear.", "flee": true },
+        "failure": { "text": "You breathe in too much. The world tilts and sparkles.", "health": -10, "status": "hallucinating", "statusTurns": 3, "flee": true } },
+      { "text": "Lie flat below the blooms", "check": { "stat": "survival", "difficulty": 11 },
+        "success": { "text": "The heavy scent drifts above you. Whoever designed this didn't think about the ground." },
+        "failure": { "text": "The scent pools low and you choke on it.", "health": -14, "status": "poisoned", "statusTurns": 2 } }
+    ]
+  },
+  {
+    "id": "s50_volcano", "kind": "setpiece", "arenas": ["games50"], "day": 4, "turn": 2,
+    "global": {
+      "announce": "The mountain roars. Black smoke boils from its peak and rivers of lava pour down the southern slopes. Every tribute in the south of the arena is running north. The mountains are gone.",
+      "flag": "eruption",
+      "npcDeaths": 2, "cause": "the volcano"
+    },
+    "title": "The Mountain Wakes",
+    "text": "Ash rains down. Behind you, the ground glows orange and the lava is coming.",
+    "choices": [
+      { "text": "Run north, away from the lava", "check": { "stat": "agility", "difficulty": 11 },
+        "success": { "text": "You outrun the lava, coughing, and keep going north.", "towardCenter": true },
+        "failure": { "text": "Burning rock spatters across your back as you run.", "health": -18, "towardCenter": true } },
+      { "text": "Shelter behind a boulder until the worst passes", "check": { "stat": "survival", "difficulty": 12 },
+        "success": { "text": "The lava splits around your rock. When it slows, you pick your way north over the cooling crust.", "health": -5, "towardCenter": true },
+        "failure": { "text": "The heat is unbearable. You stagger north, blistered.", "health": -22, "towardCenter": true } }
+    ]
+  },
+  {
+    "id": "e50_porcupine", "kind": "encounter", "arenas": ["games50"], "weight": 0.35, "once": true, "minDay": 2,
+    "zones": ["forest", "meadow"],
+    "title": "The Porcupine",
+    "text": "Something the size of a bear shuffles out of the undergrowth: a porcupine, its quills banded gold, silver, and bronze, every tip glistening with poison. It swings its nose toward your pack. It smells food.",
+    "choices": [
+      { "text": "Toss it your food and slip away", "requires": { "itemTag": "food" },
+        "success": { "text": "You throw the food as far as you can. The porcupine waddles after it, and you leave it crunching happily behind you.", "consumeTag": "food" } },
+      { "text": "Back away slowly", "check": { "stat": "stealth", "difficulty": 12 },
+        "success": { "text": "You ease back one step at a time until the trees hide it. It doesn't follow." },
+        "failure": { "text": "It rattles its quills and charges.", "mutt": "porcupine_mutt" } },
+      { "text": "Fight it", "success": { "text": "You raise your weapon. The quills rise to meet it.", "mutt": "porcupine_mutt" } }
+    ]
+  },
+  {
+    "id": "e50_ladybugs", "kind": "encounter", "arenas": ["games50"], "weight": 1.6,
+    "zones": ["hedge"],
+    "title": "The Hedge",
+    "text": "The hedge closes in on both sides, and the leaves are moving. Ladybugs, thousands of them, red and black and crawling toward you. Where one lands on your hand, it bursts into a blister of acid.",
+    "choices": [
+      { "text": "Hack through the hedge with a blade", "requires": { "itemTag": "blade" },
+        "success": { "text": "You slash a path straight through the hedge and burst out the other side, brushing burning bugs off your arms.", "health": -3 } },
+      { "text": "Push through and endure it", "check": { "stat": "willpower", "difficulty": 11 },
+        "success": { "text": "You grit your teeth and shove on through the branches as they burst against your skin.", "health": -8 },
+        "failure": { "text": "They cover you. You tear free at last, skin blistered.", "health": -16, "status": "poisoned", "statusTurns": 2 } },
+      { "text": "Fight the swarm", "success": { "text": "You swat at the crawling cloud.", "mutt": "ladybug_mutts" } }
+    ]
+  },
+  {
+    "id": "e50_squirrels", "kind": "encounter", "arenas": ["games50"], "weight": 1.2, "minDay": 2,
+    "zones": ["forest", "meadow"],
+    "title": "Golden Squirrels",
+    "text": "A fluffy golden squirrel watches you from a branch. Then another. Then twenty. Their teeth are very small and very sharp.",
+    "choices": [
+      { "text": "Fight them off", "success": { "text": "They pour down the trunks in a golden wave.", "mutt": "squirrel_mutts" } },
+      { "text": "Run and don't stop", "check": { "stat": "agility", "difficulty": 11 },
+        "success": { "text": "You run until the chittering fades behind you.", "flee": true },
+        "failure": { "text": "They catch your ankles before you break free.", "health": -14, "status": "bleeding", "statusTurns": 3, "flee": true } }
+    ]
+  },
+  {
+    "id": "e50_birds", "kind": "encounter", "arenas": ["games50"], "weight": 1, "minDay": 2,
+    "zones": ["meadow", "cliff"],
+    "title": "Candy-Pink Birds",
+    "text": "A flock of pretty pink birds wheels overhead. One dives, and its beak is a stiletto.",
+    "choices": [
+      { "text": "Stand and fight", "success": { "text": "They dive at your throat.", "mutt": "bird_mutts" } },
+      { "text": "Throw yourself into cover", "check": { "stat": "perception", "difficulty": 11 },
+        "success": { "text": "You spot a rock overhang and dive under it. Beaks clatter on stone." },
+        "failure": { "text": "A beak punches through your shoulder before you get down.", "health": -12, "status": "bleeding", "statusTurns": 2 } }
+    ]
+  },
+  {
+    "id": "e50_butterflies", "kind": "encounter", "arenas": ["games50"], "weight": 0.9,
+    "zones": ["meadow", "forest"],
+    "title": "Butterflies",
+    "text": "A cloud of jewel-bright butterflies rises from the flowers around you. Where they land on leaves, the leaves curl and blacken.",
+    "choices": [
+      { "text": "Stay perfectly still", "check": { "stat": "willpower", "difficulty": 11 },
+        "success": { "text": "They drift past. One settles on your sleeve, flexes, and flies away." },
+        "failure": { "text": "You flinch. They swarm, and every touch burns.", "health": -12, "status": "poisoned", "statusTurns": 2 } },
+      { "text": "Back away through the grass", "check": { "stat": "stealth", "difficulty": 10 },
+        "success": { "text": "You slip out from under the cloud." },
+        "failure": { "text": "They follow you, and settle.", "health": -10, "status": "poisoned", "statusTurns": 2 } }
+    ]
+  },
+  {
+    "id": "e50_fruit", "kind": "encounter", "arenas": ["games50"], "weight": 1,
+    "zones": ["forest"],
+    "title": "Perfect Fruit",
+    "text": "A tree heavy with plump, perfect fruit. Your stomach aches at the sight of it.",
+    "choices": [
+      { "text": "Study it before eating", "check": { "stat": "survival", "difficulty": 12 },
+        "success": { "text": "The perfect ones are poison. The bruised, bird-pecked ones are safe. You eat what the birds ate.", "hunger": 30 },
+        "failure": { "text": "It tastes like honey. Then like copper.", "health": -10, "status": "poisoned", "statusTurns": 3 } },
+      { "text": "Leave it", "success": { "text": "In this arena, if it looks good, it's probably deadly." } }
+    ]
+  },
+  {
+    "id": "e50_rain", "kind": "encounter", "arenas": ["games50"], "weight": 0.7,
+    "zones": ["meadow", "forest", "mountain"],
+    "title": "Rain",
+    "text": "Clouds roll in, and rain falls. Real rain, the only water in the arena you can trust.",
+    "choices": [
+      { "text": "Drink your fill", "success": { "text": "You tip your head back and drink until your throat stops burning.", "thirst": 60 } }
+    ]
+  },
+  {
+    "id": "e50_cliff", "kind": "encounter", "arenas": ["games50"], "weight": 2, "once": true,
+    "zones": ["cliff"],
+    "title": "The Cliff",
+    "text": "The ground ends at a sheer drop into nothing. Far below, a hazy floor of rock that may not even be real.",
+    "choices": [
+      { "text": "Throw a rock over the edge", "check": { "stat": "intelligence", "difficulty": 9 },
+        "success": { "text": "The rock sails out... and flies straight back up, landing at your feet. The force field throws things back. You file that away.", "flag": "forcefieldTrick", "reveal": true },
+        "failure": { "text": "You throw it, but miss where it lands. Something about this place nags at you.", "reveal": true } },
+      { "text": "Climb down a little way", "check": { "stat": "agility", "difficulty": 12 },
+        "success": { "text": "A ledge, and a cache someone tucked out of sight.", "items": ["water_flask", "rope"] },
+        "failure": { "text": "Your foot slips. You claw your way back up, bleeding.", "health": -15 } }
+    ]
+  },
+  {
+    "id": "e50_ridge", "kind": "encounter", "arenas": ["games50"], "weight": 1,
+    "zones": ["mountain"],
+    "title": "High Ground",
+    "text": "From the slope you can see most of the arena spread out below.",
+    "choices": [
+      { "text": "Scout the arena", "check": { "stat": "perception", "difficulty": 9 },
+        "success": { "text": "You map the meadow, the treeline, and far to the north a dark band of hedges before the cliffs.", "reveal": true },
+        "failure": { "text": "Heat shimmer from the volcano blurs everything." } },
+      { "text": "Move on before someone sees you", "success": { "text": "You're very visible up here." } }
+    ]
+  },
+  {
+    "id": "g50_lava", "kind": "gamemaker", "arenas": ["games50"], "weight": 1.5,
+    "title": "Fire From the Mountain",
+    "text": "The volcano coughs. A bomb of molten rock arcs across the sky toward you.",
+    "choices": [
+      { "text": "Dive aside!", "check": { "stat": "agility", "difficulty": 11 },
+        "success": { "text": "It explodes where you were standing. You run before the next one.", "flee": true },
+        "failure": { "text": "The splash catches you.", "health": -18, "flee": true } }
+    ]
+  }
+]
