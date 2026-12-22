@@ -66,6 +66,30 @@ enum Theme {
         }
     }
 
+    static func color(for station: TrainingStation) -> Color {
+        switch station {
+        case .survival: sky
+        case .crafting: Color(red: 0.75, green: 0.55, blue: 0.35)
+        case .weapons: blood
+        case .plants: leaf
+        case .camouflage: Color(red: 0.4, green: 0.5, blue: 0.35)
+        case .climbing: Color(red: 0.6, green: 0.5, blue: 0.8)
+        case .careers: gold
+        }
+    }
+
+    static func symbol(for station: TrainingStation) -> String {
+        switch station {
+        case .survival: "drop.fill"
+        case .crafting: "hammer.fill"
+        case .weapons: "shield.lefthalf.filled"
+        case .plants: "leaf.fill"
+        case .camouflage: "eye.slash.fill"
+        case .climbing: "figure.climbing"
+        case .careers: "binoculars.fill"
+        }
+    }
+
     static func symbol(for zone: Zone) -> String? {
         switch zone {
         case .cornucopia, .island: "star.fill"

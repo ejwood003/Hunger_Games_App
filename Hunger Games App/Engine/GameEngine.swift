@@ -16,6 +16,13 @@ enum CombatAction: Hashable {
     case flee
     case useItem(UUID)
     case parley
+    /// After beating a tribute down: let them go, or finish them.
+    case spare(String)
+    case finish(String)
+}
+
+enum CornucopiaAction: Hashable {
+    case enter, sneakIn, fightGuards, take(String), leave
 }
 
 enum NightAction: String, Hashable, CaseIterable {
@@ -29,6 +36,9 @@ enum FinaleAction: String, Hashable {
 enum PlayerAction: Hashable {
     case move(Direction)
     case search, drink, rest, rigWire
+    /// The crafting meter's result comes from the mini-game.
+    case craft(CraftRecipe, success: Bool)
+    case cornucopia(CornucopiaAction)
     case prelude(Int)
     case bloodbath(BloodbathChoice)
     case eventChoice(Int)
@@ -68,12 +78,18 @@ struct GameEngine {
 
     func perform(_ action: PlayerAction, on state: inout GameState) {
         guard !state.isOver else { return }
+        if case .prelude(let stage) = state.phase, performInTraining(action, stage, &state) {
+            settle(&state)
+            return
+        }
         switch action {
         case .move(let direction): if case .exploring = state.phase { move(direction, &state) }
         case .search: if case .exploring = state.phase { search(&state) }
         case .drink: if case .exploring = state.phase { drink(&state) }
         case .rest: if case .exploring = state.phase { rest(&state) }
         case .rigWire: if case .exploring = state.phase { rigWire(&state) }
+        case .craft(let recipe, let success): if case .exploring = state.phase { craft(recipe, success: success, &state) }
+        case .cornucopia(let choice): resolveCornucopia(choice, &state)
         case .prelude(let index): resolvePrelude(index, &state)
         case .bloodbath(let choice): resolveBloodbath(choice, &state)
         case .eventChoice(let index): resolveEventChoice(index, &state)
@@ -99,6 +115,7 @@ struct GameEngine {
         case .event(let id): eventOptions(id, state)
         case .encounter(let encounter): encounterOptions(encounter, state)
         case .combat(let combat): combatOptions(combat, state)
+        case .cornucopia(let visit): cornucopiaOptions(visit, state)
         case .night: nightOptions(state)
         case .finale(let finale): finaleOptions(finale, state)
         case .gameOver: []
@@ -110,9 +127,15 @@ struct GameEngine {
         options.append(ChoiceOption(title: "Search", detail: "Forage the area (Survival)", action: .search))
         options.append(ChoiceOption(title: "Drink", detail: drinkDetail(state), enabled: canDrink(state), action: .drink))
         options.append(ChoiceOption(title: "Rest", detail: "Recover a little health", action: .rest))
+        if canCraft(state) {
+            options.append(ChoiceOption(title: "Craft", detail: "Snares, traps, and spears (Craftsmanship)",
+                                        enabled: CraftRecipe.arena.contains { canMake($0, state) },
+                                        action: .craft(.practice, success: false)))
+        }
         if canRigWire(state) {
             options.append(ChoiceOption(title: "Rig the wire to the lightning tree", detail: "Intelligence", action: .rigWire))
         }
+        options += cornucopiaEntryOptions(state)
         return options
     }
 
@@ -124,10 +147,13 @@ struct GameEngine {
         if !state.player.tribute.isAlive || state.player.tribute.health <= 0 {
             state.player.tribute.health = 0
             state.player.tribute.isAlive = false
+            state.player.tribute.deathDay = state.day
+            state.player.tribute.causeOfDeath = state.lastHarm
             let placement = state.livingNPCs.count + 1
             state.addLog("You have fallen to \(state.lastHarm). Your cannon sounds.", .cannon)
             state.signals.append(.death)
             state.phase = .gameOver(.death(cause: state.lastHarm, placement: placement))
+            concludeGames(&state)
             return
         }
         if state.livingNPCs.isEmpty {
@@ -153,6 +179,8 @@ struct GameEngine {
             line = "The axe sails back over the edge and finds its mark. The Capitol is stunned, and furious, at the trick."
         case .arenaBreak:
             line = "Lightning races down the wire and the sky shatters. A hovercraft's claw closes around you. The Games are over, and the rebellion has begun."
+        case .beastSlayer:
+            line = "You have slain the Beast, the Capitol respects your strength and has elected you new President of Panem."
         }
         state.addLog(line, .success)
         state.signals.append(.victory)

@@ -104,9 +104,9 @@ enum ArenaID: String, Codable, CaseIterable, Identifiable {
     var arenaName: String {
         switch self {
         case .games74: "The Forest"
-        case .games50: "The Meadow"
+        case .games50: "Poison Paradise"
         case .games75: "The Clock"
-        case .generated: "Non-Canon Arena"
+        case .generated: "Mysterious Arena"
         }
     }
 
@@ -114,7 +114,7 @@ enum ArenaID: String, Codable, CaseIterable, Identifiable {
         switch self {
         case .games74: "Large"
         case .games50: "Medium"
-        case .games75: "Small"
+        case .games75: "Medium"
         case .generated: "Large"
         }
     }
@@ -155,8 +155,6 @@ struct ArenaDef: Codable, Identifiable, Equatable {
     let startingOutfit: [String]
     let cornucopiaLoot: [String]
     let herdMutt: String
-    /// Mentor names by district number, for sponsor notes.
-    let mentors: [String: String]?
     var endgame: EndgameStyle? = nil
     /// Overrides the Games title, for generated arenas.
     var title: String? = nil

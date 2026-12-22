@@ -63,8 +63,8 @@
     ]
   },
   {
-    "id": "k75_insects", "kind": "clock", "arenas": ["games75"], "hour": 5,
-    "title": "Five O'Clock: Insects",
+    "id": "k75_insects", "kind": "clock", "arenas": ["games75"], "hour": 11,
+    "title": "Eleven O'Clock: Insects",
     "text": "The leaves around you begin to crawl. A tide of red insects is pouring across the ground.",
     "choices": [
       { "text": "Climb above them", "check": { "stat": "agility", "skill": "climbing", "difficulty": 10 },
@@ -74,8 +74,8 @@
     ]
   },
   {
-    "id": "k75_sand", "kind": "clock", "arenas": ["games75"], "hour": 6,
-    "title": "Six O'Clock: Sinking Sand",
+    "id": "k75_sand", "kind": "clock", "arenas": ["games75"], "hour": 9,
+    "title": "Nine O'Clock: Sinking Sand",
     "text": "The ground goes soft beneath you, and you sink to your knees in seconds.",
     "choices": [
       { "text": "Spread out and crawl free", "check": { "stat": "survival", "difficulty": 11 },
@@ -108,16 +108,6 @@
     ]
   },
   {
-    "id": "k75_whirlpool", "kind": "clock", "arenas": ["games75"], "hour": 9,
-    "title": "Nine O'Clock: Undertow",
-    "text": "The water at this edge of the beach begins to churn, sucking at the sand under your feet.",
-    "choices": [
-      { "text": "Run inland", "check": { "stat": "agility", "difficulty": 10 },
-        "success": { "text": "You get clear before the beach collapses into the water.", "flee": true },
-        "failure": { "text": "It drags you under and spits you out half-drowned.", "health": -16, "flee": true } }
-    ]
-  },
-  {
     "id": "k75_wave", "kind": "clock", "arenas": ["games75"], "hour": 10,
     "title": "Ten O'Clock: The Wave",
     "text": "A roar from the jungle. A wall of water rises above the trees and comes crashing down toward the beach.",
@@ -131,8 +121,8 @@
     ]
   },
   {
-    "id": "k75_thorns", "kind": "clock", "arenas": ["games75"], "hour": 11,
-    "title": "Eleven O'Clock: Thorns",
+    "id": "k75_thorns", "kind": "clock", "arenas": ["games75"], "hour": 5,
+    "title": "Five O'Clock: Thorns",
     "text": "Vines burst from the ground around you, armed with thorns as long as fingers, and begin to close in.",
     "choices": [
       { "text": "Cut your way out", "requires": { "itemTag": "blade" }, "check": { "stat": "strength", "difficulty": 10 },
@@ -175,7 +165,7 @@
     "id": "e75_tick", "kind": "encounter", "arenas": ["games75"], "weight": 1, "once": true, "minDay": 2,
     "zones": ["beach"],
     "title": "Tick, Tock",
-    "text": "From the beach you can watch the horrors start and stop. Lightning. Then rain. Then fog. Always in the same order.",
+    "text": "From the beach you can watch the horrors start and stop. Lightning. Then rain. Then fog. Always in the same order. And at six, from the far side of the jungle, something roars.",
     "choices": [
       { "text": "Work out the pattern", "check": { "stat": "intelligence", "difficulty": 11 },
         "success": { "text": "Tick, tock. It's a clock. Twelve wedges, a horror every hour, and the lightning always at twelve.", "flag": "clockUnderstood" },

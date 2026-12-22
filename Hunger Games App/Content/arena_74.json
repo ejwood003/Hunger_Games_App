@@ -33,6 +33,5 @@
     "sleeping_bag", "medkit", "iodine", "night_glasses", "bread", "dried_beef",
     "water_flask", "rope", "leather_vest"
   ],
-  "herdMutt": "wolf_mutts",
-  "mentors": { "12": "Haymitch", "4": "Finnick", "11": "Chaff", "7": "Johanna" }
+  "herdMutt": "wolf_mutts"
 }

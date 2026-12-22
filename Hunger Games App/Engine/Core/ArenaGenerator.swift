@@ -86,7 +86,6 @@ enum ArenaGenerator {
                 "sleeping_bag", "medkit", "iodine", "bread", "dried_beef", "water_flask", "rope", "leather_vest",
             ],
             herdMutt: herdMutt,
-            mentors: nil,
             endgame: .mutts,
             title: "The \(ordinal(year)) Hunger Games"
         )

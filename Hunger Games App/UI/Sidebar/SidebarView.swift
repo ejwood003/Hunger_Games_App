@@ -126,6 +126,24 @@ struct SidebarView: View {
                         .compactMap { $0 }.joined(separator: " · ")
                 }
             }
+            if state.arena == .games75 {
+                let pieces = engine.armorPieces(state)
+                HStack(spacing: 10) {
+                    Image(systemName: "shield.lefthalf.filled")
+                        .frame(width: 20)
+                        .foregroundStyle(pieces.isEmpty ? Theme.muted : Theme.gold)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(pieces.isEmpty ? "No Beast Armor" : "Beast Armor (\(pieces.count)/4)")
+                            .font(.subheadline)
+                            .foregroundStyle(pieces.isEmpty ? Theme.muted : Theme.text)
+                        if !pieces.isEmpty {
+                            Text(pieces.map(\.name).joined(separator: ", ") + " · +\(engine.armorTotal(\.protection, state)) armor")
+                                .font(.caption2)
+                                .foregroundStyle(Theme.muted)
+                        }
+                    }
+                }
+            }
         }
     }
 

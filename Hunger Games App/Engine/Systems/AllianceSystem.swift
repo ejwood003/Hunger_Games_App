@@ -29,7 +29,7 @@ extension GameEngine {
 
     func checkTributeEncounter(_ state: inout GameState) -> Bool {
         let here = state.player.tribute.position
-        let present = state.livingNPCs.filter { !$0.isAlly && $0.position == here }
+        let present = state.livingNPCs.filter { !$0.isAlly && $0.position == here && !isGuard($0.id, state) }
         guard !present.isEmpty else { return false }
 
         let stealth = Double(effectiveStat(.stealth, state))
@@ -173,6 +173,7 @@ extension GameEngine {
         if tribute.revealsClock && !state.flags.contains("clockUnderstood") {
             state.flags.insert("clockUnderstood")
             state.addLog("\"Tick, tock,\" \(tribute.name) murmurs. \"It's a clock.\" The hazards move hour by hour around the arena.", .success)
+            hintAtChest(&state)
         }
     }
 

@@ -98,7 +98,8 @@ struct ContentTests {
     @Test func arenaSizesMatchTheDesign() {
         let sizes = content.arenas.mapValues(\.allTiles.count)
         if let forest = sizes[.games74], let meadow = sizes[.games50] { #expect(forest > meadow) }
-        if let meadow = sizes[.games50], let clock = sizes[.games75] { #expect(meadow > clock) }
+        if let forest = sizes[.games74], let clock = sizes[.games75] { #expect(forest > clock) }
+        #expect(ArenaID.games50.sizeLabel == ArenaID.games75.sizeLabel)
     }
 
     @Test func everyEndgameMuttHasAHerdEvent() {
@@ -143,6 +144,7 @@ struct ContentTests {
 
     @Test func everyClockHourHasAHazard() {
         let hours = Set(content.events.filter { $0.kind == .clock }.compactMap(\.hour))
-        #expect(hours == Set(1...12))
+        #expect(hours == Set(1...12).subtracting([GameEngine.beastHour]))
+        #expect(content.mutts[GameEngine.beastID] != nil)
     }
 }

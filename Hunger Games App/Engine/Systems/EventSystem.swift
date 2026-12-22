@@ -103,6 +103,7 @@ extension GameEngine {
         let here = state.player.tribute.position
         guard let zone = arena.zone(at: here), [.beach, .jungle, .lightningTree].contains(zone),
               let hour = arena.clockHour(at: here), activeClockHours(state).contains(hour) else { return false }
+        if hour == Self.beastHour { return fireBeast(&state) }
         let key = "clock-\(state.day)-\(state.turn)"
         guard !state.firedEvents.contains(key),
               let event = content.events.first(where: { $0.kind == .clock && $0.hour == hour && $0.applies(to: .games75) }) else {
@@ -114,6 +115,7 @@ extension GameEngine {
             && roll(Check(stat: .intelligence, difficulty: 11), &state).success {
             state.flags.insert("clockUnderstood")
             state.addLog("Tick, tock. The horrors move around the arena hour by hour, wedge by wedge. It's a clock!", .success)
+            hintAtChest(&state)
         }
         fire(event, &state)
         return true
@@ -169,7 +171,9 @@ extension GameEngine {
         if let favor = outcome.sponsor { addFavor(favor, &state) }
         if outcome.cure == true { state.player.statuses.removeAll() }
         if let status = outcome.status { addStatus(status, turns: outcome.statusTurns ?? 3, &state) }
-        if let flag = outcome.flag { state.flags.insert(flag) }
+        if let flag = outcome.flag, state.flags.insert(flag).inserted, flag == "clockUnderstood" {
+            hintAtChest(&state)
+        }
         if outcome.reveal == true { revealAround(state.player.tribute.position, radius: 2, &state) }
         if let kills = outcome.killNearby, kills > 0 {
             killRandomNPCs(kills, cause: "\(state.player.tribute.name)'s trap", creditPlayer: true, &state)

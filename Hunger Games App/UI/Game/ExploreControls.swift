@@ -5,6 +5,7 @@ struct ExploreControls: View {
     let state: GameState
 
     @State private var showingMap = false
+    @State private var crafting = false
 
     private var arena: ArenaDef { session.engine.arena(state) }
     private var options: [ChoiceOption] { session.options }
@@ -23,14 +24,19 @@ struct ExploreControls: View {
             }
             .frame(maxWidth: .infinity)
 
-            HStack(spacing: 8) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 8)], spacing: 8) {
                 ForEach(options.filter { if case .move = $0.action { false } else { true } }) { option in
-                    ActionChip(option: option) { session.send(option.action) }
+                    ActionChip(option: option) {
+                        if case .craft = option.action { crafting = true } else { session.send(option.action) }
+                    }
                 }
             }
         }
         .sheet(isPresented: $showingMap) {
             MapSheet(arena: arena, state: state, engine: session.engine)
+        }
+        .sheet(isPresented: $crafting) {
+            CraftSheet(engine: session.engine, state: state, send: session.send)
         }
     }
 }
@@ -67,13 +73,22 @@ private struct ActionChip: View {
         case .drink: "drop.fill"
         case .rest: "bed.double.fill"
         case .rigWire: "bolt.fill"
+        case .craft: "hammer.fill"
+        case .cornucopia(.enter): "star.fill"
+        case .cornucopia(.sneakIn): "eye.slash.fill"
+        case .cornucopia(.fightGuards): "figure.fencing"
         default: "circle"
         }
     }
 
     private var shortTitle: String {
-        if case .rigWire = option.action { return "Rig Wire" }
-        return option.title
+        switch option.action {
+        case .rigWire: "Rig Wire"
+        case .cornucopia(.enter): "Cornucopia"
+        case .cornucopia(.sneakIn): "Sneak In"
+        case .cornucopia(.fightGuards): "Fight Guards"
+        default: option.title
+        }
     }
 }
 

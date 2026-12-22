@@ -369,14 +369,62 @@ struct EngineTests {
         #expect(state.phase == .prelude(.reaping))
         #expect(state.day == 0)
         let statsBefore = state.player.tribute.stats.total
+        var rng = SeededRNG(seed: 1)
         var steps = 0
-        while case .prelude = state.phase, steps < 20 {
+        while isPrelude(state.phase) || isPracticeBout(state.phase), steps < 200 {
             steps += 1
-            engine.perform(engine.options(for: state).first(where: \.enabled)!.action, on: &state)
+            guard let action = TestSupport.sensibleAction(engine, state, &rng) else { break }
+            engine.perform(action, on: &state)
         }
         #expect(state.phase == .bloodbath)
         #expect(state.day == 1)
+        #expect(state.mentor == "Chaff" || state.mentor == "Seeder")
+        #expect(state.training == nil)
         #expect(state.trainingScore.map { (1...12).contains($0) } == true)
-        #expect(state.player.tribute.stats.total - statsBefore <= 2)
+        // Mentor perk plus Survival and Crafting days; Weapons raises a skill instead.
+        #expect(state.player.tribute.stats.total - statsBefore <= 3)
+    }
+
+    private func isPrelude(_ phase: Phase) -> Bool {
+        if case .prelude = phase { return true }
+        return false
+    }
+
+    private func isPracticeBout(_ phase: Phase) -> Bool {
+        if case .combat(let combat) = phase { return combat.practice }
+        return false
+    }
+
+    @Test func mentorPathTrainsSurvivalCraftingThenWeapons() {
+        var state = engine.newGame(TestSupport.config(.games74, district: 12, startMode: .reaping), seed: 9)
+        #expect(state.mentorOptions == ["Haymitch Abernathy"])
+        var rng = SeededRNG(seed: 2)
+        var stations: [TrainingStation] = []
+        var sawMercy = false
+        var steps = 0
+        while state.phase != .bloodbath, steps < 300 {
+            steps += 1
+            if case .prelude(.station(_, let station)) = state.phase, stations.last != station { stations.append(station) }
+            if case .combat(let combat) = state.phase, !combat.pendingMercy.isEmpty { sawMercy = true }
+            guard let action = TestSupport.sensibleAction(engine, state, &rng) else { break }
+            engine.perform(action, on: &state)
+        }
+        #expect(stations == [.survival, .crafting, .weapons])
+        #expect(sawMercy)
+        #expect(state.phase == .bloodbath)
+    }
+
+    @Test func buttonsStayGreyUntilTaught() {
+        var state = engine.newGame(TestSupport.config(.games74, startMode: .reaping), seed: 3)
+        state.training = TrainingState(path: .own)
+        state.phase = .prelude(.training(day: 1))
+        #expect(!engine.isTaught(.drink, state))
+        state.training?.position = TrainingStation.survival.coord
+        engine.perform(.prelude(0), on: &state)
+        #expect(state.phase == .prelude(.station(day: 1, .survival)))
+        engine.perform(.drink, on: &state)
+        #expect(engine.isTaught(.drink, state))
+        #expect(state.phase == .prelude(.training(day: 2)))
+        #expect(!engine.isStationOpen(.survival, day: 2, state))
     }
 }

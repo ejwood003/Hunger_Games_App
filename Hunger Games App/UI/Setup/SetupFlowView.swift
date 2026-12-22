@@ -54,8 +54,13 @@ struct SetupFlowView: View {
             footer
         }
         .onAppear(perform: prepareDefaults)
-        .onChange(of: config.district) { _, _ in resetBuild() }
+        .onChange(of: config.district) { _, _ in
+            resetBuild()
+            config.replacedTributeID = nil
+        }
+        .onChange(of: config.arena) { _, _ in config.replacedTributeID = nil }
         .onChange(of: config.gender) { _, _ in
+            config.replacedTributeID = nil
             if config.name.isEmpty || (content.names.female + content.names.male).contains(config.name) {
                 config.name = randomName()
             }
@@ -120,7 +125,7 @@ struct SetupFlowView: View {
         case .start: StartStepView(selection: $config.startMode)
         case .arena: ArenaStepView(content: content, selection: $config.arena, seedCode: $seedCode)
         case .district: DistrictStepView(selection: $config.district)
-        case .identity: IdentityStepView(config: $config, replaces: replacedTribute, randomName: randomName)
+        case .identity: IdentityStepView(config: $config, candidates: replacementCandidates, randomName: randomName)
         case .build: BuildStepView(builds: content.builds(for: config.district), selection: $config.buildID)
         case .difficulty: DifficultyStepView(selection: $config.difficulty)
         }
@@ -128,8 +133,9 @@ struct SetupFlowView: View {
 
     // MARK: - Defaults
 
-    private var replacedTribute: String? {
-        content.canon[config.arena]?.first { $0.district == config.district && $0.gender == config.gender }?.name
+    /// Canon tributes the player could stand in for. The 50th has two per district and gender, and you pick.
+    private var replacementCandidates: [CanonTributeDef] {
+        content.canon[config.arena]?.filter { $0.district == config.district && $0.gender == config.gender } ?? []
     }
 
     private func prepareDefaults() {
@@ -294,8 +300,10 @@ private struct DistrictStepView: View {
 
 private struct IdentityStepView: View {
     @Binding var config: SetupConfig
-    let replaces: String?
+    let candidates: [CanonTributeDef]
     let randomName: () -> String
+
+    private var chosenID: String? { config.replacedTributeID ?? candidates.first?.id }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -326,8 +334,24 @@ private struct IdentityStepView: View {
                 .buttonStyle(.plain)
             }
 
-            if let replaces {
-                Label("You take the place of \(replaces) in these Games.", systemImage: "person.fill.questionmark")
+            if candidates.count > 1 {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Whose place do you take?").font(.subheadline.weight(.semibold))
+                    ForEach(candidates) { tribute in
+                        SelectableCard(selected: chosenID == tribute.id) {
+                            config.replacedTributeID = tribute.id
+                        } content: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(tribute.name ?? "An unnamed tribute").font(.headline)
+                                if let bio = tribute.bio {
+                                    Text(bio).font(.caption).foregroundStyle(Theme.muted)
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if let replaced = candidates.first {
+                Label("You take the place of \(replaced.name ?? "an unnamed tribute") in these Games.", systemImage: "person.fill.questionmark")
                     .font(.footnote)
                     .foregroundStyle(Theme.muted)
             }

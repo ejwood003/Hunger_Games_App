@@ -23,6 +23,9 @@ struct Tribute: Codable, Identifiable, Equatable {
     var deathDay: Int?
     var causeOfDeath: String?
     var metPlayer = false
+    var age = 16
+    /// Spared by the player once; they remember it.
+    var spared = false
 
     var isCareer: Bool { District.isCareer(district) }
 

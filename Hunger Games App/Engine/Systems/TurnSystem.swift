@@ -61,6 +61,7 @@ extension GameEngine {
         advanceTime(&state)
         resolveTile(moved: false, &state)
         guard case .exploring = state.phase else { return }
+        if searchForChest(&state) { return }
         let zone = arena(state).zone(at: state.player.tribute.position)!
         let pool = eligibleEvents(kind: .forage, zone: zone, state)
         if let event = state.rng.weightedPick(pool, weight: { $0.weight ?? 1 }) {
@@ -88,8 +89,18 @@ extension GameEngine {
         let zone = arena(state).zone(at: state.player.tribute.position)!
         if !arena(state).freshWater {
             state.addLog("You hammer the spile into a tree trunk. Fresh water trickles out and you drink until your stomach aches.", .success)
-        } else if (zone == .lake || state.arena == .games50) && !hasItem(tagged: "purify", state)
-                    && !roll(Check(stat: .survival, difficulty: state.arena == .games50 ? 11 : 8), &state).success {
+        } else if state.arena == .games50 {
+            if hasItem(tagged: "purify", state) {
+                state.addLog("You drop iodine into the water and wait the long minutes before you drink. It tastes of metal, and nothing worse.", .success)
+            } else if roll(Check(stat: .survival, difficulty: Self.poisonWaterDifficulty), &state).success {
+                state.addLog("The stream sparkles, and the banks are too quiet: no insects, no tracks. You dig a seep hole a few feet back and let the sand filter it. It tastes clean.", .success)
+            } else {
+                state.addLog("The water is cold and sweet. Too sweet. Your throat starts to burn.", .danger)
+                poisoned(cause: "a poisoned stream", &state)
+                guard state.player.tribute.health > 0 else { return }
+            }
+        } else if zone == .lake && !hasItem(tagged: "purify", state)
+                    && !roll(Check(stat: .survival, difficulty: 8), &state).success {
             addStatus(.poisoned, turns: 2, &state)
             state.addLog("You gulp the water untreated. Your stomach cramps soon after.", .danger)
         } else {
@@ -173,8 +184,11 @@ extension GameEngine {
         if tickPursuit(moved: moved, from: previous ?? here, &state) { return }
         if applyTileHazard(&state) { return }
         guard state.player.tribute.health > 0 else { return }
+        if moved && brushPoisonFlowers(&state) { return }
         if fireDueSetpiece(&state) { return }
         if fireClockHazard(&state) { return }
+        warnOfBeast(&state)
+        collectSnare(&state)
         let zone = arena.zone(at: here)!
         if let forced = eligibleEvents(kind: .encounter, zone: zone, state, forced: true).first {
             fire(forced, &state)

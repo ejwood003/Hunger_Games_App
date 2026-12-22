@@ -71,6 +71,13 @@ extension GameEngine {
     // MARK: - Options
 
     func combatOptions(_ combat: CombatState, _ state: GameState) -> [ChoiceOption] {
+        if let downed = combat.pendingMercy.first,
+           let name = combat.combatants.first(where: { $0.id == downed })?.name {
+            return [
+                ChoiceOption(title: "Show mercy to \(name)", detail: "Let them crawl away", action: .combat(.spare(downed))),
+                ChoiceOption(title: "End it", detail: "A killing blow", action: .combat(.finish(downed))),
+            ]
+        }
         var options = combat.enemies.map { enemy in
             ChoiceOption(title: "Attack \(enemy.name)", detail: "\(enemy.health)/\(enemy.maxHealth) HP",
                          action: .combat(.attack(enemy.id)))
@@ -100,7 +107,19 @@ extension GameEngine {
             combat.combatants[index].defending = false
         }
 
+        if !combat.pendingMercy.isEmpty {
+            switch action {
+            case .spare(let id): spare(id, &combat, &state)
+            case .finish(let id): finishOff(id, &combat, &state)
+            default: return
+            }
+            finishRoundIfOver(&combat, &state)
+            return
+        }
+
         switch action {
+        case .spare, .finish:
+            return
         case .attack(let target):
             guard combat.enemies.contains(where: { $0.id == target }) else { return }
             attack(from: GameEngine.playerID, to: target, bonus: 0, &combat, &state)
@@ -132,11 +151,16 @@ extension GameEngine {
             return AttackProfile(damage: mutt.damage, accuracy: mutt.accuracy, fumble: 0,
                                  agility: mutt.agility, protection: 0, verb: "savages")
         }
+        if combatant.id == Self.dummyID {
+            return AttackProfile(damage: 0, accuracy: 0, fumble: 0, agility: 0, protection: 0, verb: "wobbles at")
+        }
         let isPlayer = combatant.side == .player
         guard let tribute = state.tribute(combatant.tributeID ?? "") else {
             return AttackProfile(damage: 3, accuracy: 0.5, fumble: 0, agility: 5, protection: 0, verb: "hits")
         }
-        let weapon = isPlayer ? equippedWeapon(state) : tribute.weaponID.flatMap { content.item($0) }
+        let weapon = isPlayer
+            ? (state.combatWeaponOverride.flatMap { content.item($0) } ?? equippedWeapon(state))
+            : tribute.weaponID.flatMap { content.item($0) }
         let skill = weapon?.skill ?? .unarmed
         let tier = tribute.proficiencies.tier(skill)
         let ranged = weapon?.ranged ?? false
@@ -148,7 +172,7 @@ extension GameEngine {
             accuracy -= Double(max(0, 7 - stats[.willpower])) * 0.03
         }
         if isPlayer && state.player.has(.hallucinating) { accuracy -= 0.15 }
-        let protection = isPlayer ? clothingTotal(\.protection, state) : (tribute.isCareer ? 1 : 0)
+        let protection = isPlayer ? clothingTotal(\.protection, state) + armorTotal(\.protection, state) : (tribute.isCareer ? 1 : 0)
         return AttackProfile(
             damage: Int(Double((weapon?.damage ?? 3) + statBonus) * tier.damageMultiplier),
             accuracy: accuracy,
@@ -180,7 +204,17 @@ extension GameEngine {
         }
         var damage = Int(Double(attacker.damage) * state.rng.double(0.8...1.2)) - defender.protection
         if combat.combatants[t].defending { damage /= 2 }
+        if combat.combatants[a].muttID == Self.beastID, combat.combatants[t].side == .player {
+            damage -= armorTotal(\.beastWard, state)
+        }
         damage = max(1, damage)
+        if combat.combatants[t].muttID == Self.beastID {
+            guard combat.combatants[a].side == .player, equippedWeapon(state)?.hasTag("beastbane") == true else {
+                combat.lastRound.append("\(attackerName == "You" ? "Your" : attackerName + "'s") blow skids off the Beast's hide without leaving a mark.")
+                return
+            }
+            damage = Int(Double(damage) * Self.beastbaneMultiplier)
+        }
         combat.combatants[t].health = max(0, combat.combatants[t].health - damage)
         let verb = attackerName == "You" ? playerVerb(attacker.verb) : attacker.verb
         combat.lastRound.append("\(attackerName) \(verb) \(targetName) for \(damage).")
@@ -191,8 +225,16 @@ extension GameEngine {
             state.signals.append(.hit)
         }
         if combat.combatants[t].health == 0 {
-            combat.lastRound.append(combat.combatants[t].side == .player ? "You collapse." : "\(combat.combatants[t].name) goes down.")
-            if let tributeID = combat.combatants[t].tributeID, tributeID != GameEngine.playerID {
+            let target = combat.combatants[t]
+            let mercyPossible = combat.combatants[a].side == .player && target.side == .enemy
+                && (target.tributeID != nil || target.id == Self.dummyID)
+            if mercyPossible {
+                combat.lastRound.append("\(target.name) goes down and doesn't get up. They're at your mercy.")
+                combat.pendingMercy.append(target.id)
+                return
+            }
+            combat.lastRound.append(target.side == .player ? "You collapse." : "\(target.name) goes down.")
+            if let tributeID = target.tributeID, tributeID != GameEngine.playerID {
                 let killer = combat.combatants[a].side == .player ? state.player.tribute.name : combat.combatants[a].name
                 markDead(tributeID, cause: "killed by \(killer)", &state)
                 if combat.combatants[a].side == .player { creditKill(tributeID, &state) }
@@ -228,6 +270,10 @@ extension GameEngine {
     }
 
     func enemiesAct(_ combat: inout CombatState, _ state: inout GameState) {
+        if combat.practice {
+            combat.lastRound.append("The dummy rocks on its spring.")
+            return
+        }
         for enemy in combat.enemies {
             guard let index = combat.combatants.firstIndex(where: { $0.id == enemy.id }) else { continue }
             if combat.combatants[index].entangled > 0 {
@@ -320,19 +366,63 @@ extension GameEngine {
     @discardableResult
     func finishRoundIfOver(_ combat: inout CombatState, _ state: inout GameState) -> Bool {
         syncHealth(combat, &state)
+        recordBeastHealth(combat, &state)
         state.phase = .combat(combat)
         if state.player.tribute.health <= 0 {
             state.addLog(combat.lastRound.joined(separator: " "), .danger)
             return true
         }
-        guard combat.enemies.isEmpty else { return false }
+        guard combat.enemies.isEmpty, combat.pendingMercy.isEmpty else { return false }
         if !combat.lastRound.isEmpty { state.addLog(combat.lastRound.joined(separator: " ")) }
+        if combat.practice {
+            endPracticeBout(&state)
+            return true
+        }
+        if combat.combatants.contains(where: { $0.muttID == Self.beastID && $0.health == 0 }) {
+            declareVictory(.beastSlayer, &state)
+            return true
+        }
         scatterEnemies(combat, &state)
         let killedMutts = combat.combatants.filter { $0.muttID != nil && $0.health == 0 }.count
         if killedMutts > 0 { addFavor(3 * killedMutts, &state) }
         state.addLog("The fight is over. You're still breathing.", .success)
         state.phase = .exploring
         return true
+    }
+
+    // MARK: - Mercy
+
+    func spare(_ id: String, _ combat: inout CombatState, _ state: inout GameState) {
+        guard let index = combat.combatants.firstIndex(where: { $0.id == id }) else { return }
+        combat.pendingMercy.removeAll { $0 == id }
+        combat.combatants[index].fled = true
+        combat.combatants[index].health = 1
+        let name = combat.combatants[index].name
+        if id == Self.dummyID {
+            combat.lastRound = ["You lower your weapon. \"Good,\" the trainer says. \"Mercy costs you something in there. Sponsors notice it either way.\""]
+            return
+        }
+        combat.lastRound = ["You lower your weapon. \(name) stares at you, then scrambles away into cover."]
+        if let tribute = state.index(of: id) {
+            state.tributes[tribute].spared = true
+            state.tributes[tribute].health = 1
+            state.tributes[tribute].trust = min(100, state.tributes[tribute].trust + 25)
+            state.tributes[tribute].position = randomNeighbor(of: state.player.tribute.position, &state)
+        }
+        addFavor(-3, &state)
+    }
+
+    func finishOff(_ id: String, _ combat: inout CombatState, _ state: inout GameState) {
+        guard let index = combat.combatants.firstIndex(where: { $0.id == id }) else { return }
+        combat.pendingMercy.removeAll { $0 == id }
+        let name = combat.combatants[index].name
+        if id == Self.dummyID {
+            combat.lastRound = ["You drive the blow home and the dummy's head bounces across the mats. \"Out there,\" the trainer says, \"that's a cannon.\""]
+            return
+        }
+        combat.lastRound = ["You end it. \(name) doesn't get up again."]
+        markDead(id, cause: "killed by \(state.player.tribute.name)", &state)
+        creditKill(id, &state)
     }
 
     func syncHealth(_ combat: CombatState, _ state: inout GameState) {

@@ -8,9 +8,19 @@ struct GameContent {
     let events: [EventDef]
     let mutts: [String: MuttDef]
     let names: NamePool
+    let mentors: MentorRoster
 
     /// Canon arenas ship as content files; generated arenas are built at runtime.
     var availableArenas: [ArenaID] { ArenaID.allCases.filter { arenas[$0] != nil || !$0.isCanon } }
+
+    func mentor(_ name: String) -> MentorDef? { mentors.mentors.first { $0.name == name } }
+
+    /// The mentors a district can choose from in a canon arena. Generated arenas roll their own (see `rollMentors`).
+    func canonMentors(_ arena: ArenaID, district: Int) -> [MentorDef] {
+        (mentors.games[arena.contentKey]?[String(district)] ?? []).compactMap(mentor)
+    }
+
+    func mentorPool(district: Int) -> [MentorDef] { mentors.mentors.filter { $0.district == district } }
 
     func builds(for district: Int) -> [TributeBuild] { builds.filter { $0.district == district } }
     func build(_ id: String) -> TributeBuild? { builds.first { $0.id == id } }
@@ -85,7 +95,8 @@ enum ContentLoader {
             canon: canon,
             events: events,
             mutts: Dictionary(uniqueKeysWithValues: mutts.map { ($0.id, $0) }),
-            names: try decode(NamePool.self, "names")
+            names: try decode(NamePool.self, "names"),
+            mentors: try decode(MentorRoster.self, "mentors")
         )
     }
 }

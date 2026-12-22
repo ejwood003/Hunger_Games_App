@@ -45,7 +45,9 @@ extension GameEngine {
     }
 
     func nightOptions(_ state: GameState) -> [ChoiceOption] {
-        NightAction.allCases.map { ChoiceOption(title: $0.title, detail: $0.detail, action: .night($0)) }
+        NightAction.allCases
+            .filter { !(state.arena == .games50 && $0 == .forage) }
+            .map { ChoiceOption(title: $0.title, detail: $0.detail, action: .night($0)) }
     }
 
     func resolveNight(_ action: NightAction, _ state: inout GameState) {
@@ -93,7 +95,9 @@ extension GameEngine {
             }
             ambushChance = 0.1
         case .forage:
-            if roll(Check(stat: .survival, difficulty: 12), &state).success {
+            if state.arena == .games50 {
+                state.addLog("In the dark, every leaf could be the one that kills you. You stay put.")
+            } else if roll(Check(stat: .survival, difficulty: 12), &state).success {
                 let find = state.rng.pick(["roots", "berries", "groosling_egg", "water_flask"]) ?? "roots"
                 state.addLog("Feeling your way through the dark, you find something.", .success)
                 grantItem(find, &state)
@@ -166,20 +170,32 @@ extension GameEngine {
 
 extension GameEngine {
     func mentorName(_ state: GameState) -> String {
-        arena(state).mentors?[String(state.player.tribute.district)] ?? "Your mentor"
+        state.mentor ?? state.mentorOptions.first ?? "Your mentor"
+    }
+
+    /// The perk of the mentor the player chose on the train. Skipping the reaping means no perk.
+    func mentorPerk(_ state: GameState) -> MentorPerk? {
+        state.mentor.flatMap { content.mentor($0)?.perk }
     }
 
     /// Chance of a parachute each night, weighted by favor and aimed at your biggest need.
     func sponsorGift(_ state: inout GameState) -> (String?, String?) {
         let favor = state.player.sponsorFavor
-        guard favor >= 30, state.rng.chance(Double(favor) / 130) else { return (nil, nil) }
+        let often = mentorPerk(state)?.gifts == "often"
+        let threshold = often ? 20 : 30
+        guard favor >= threshold, state.rng.chance(Double(favor) / (often ? 100 : 130)) else { return (nil, nil) }
         let player = state.player
+        let medicineFirst = mentorPerk(state)?.gifts == "medicine"
         let giftID: String
         let note: String
         if state.arena == .games75 && !hasItem(tagged: "spile", state) && player.thirst < 60 {
             giftID = "spile"
             note = "\"Drink from the trees.\""
-        } else if player.tribute.health < player.tribute.maxHealth / 2 {
+        } else if state.arena == .games50 && !hasItem(tagged: "charcoal", state) {
+            giftID = "charcoal"
+            note = "\"Don't trust anything pretty.\""
+        } else if player.tribute.health < player.tribute.maxHealth / 2
+                    || (medicineFirst && player.tribute.health < player.tribute.maxHealth * 3 / 4) {
             giftID = favor >= 60 ? "medkit" : "bandages"
             note = "\"Stay alive. Everyone's watching.\""
         } else if player.thirst < 40 {
@@ -197,7 +213,7 @@ extension GameEngine {
             note = "\"Keep giving them a show.\""
         }
         guard let def = content.item(giftID) else { return (nil, nil) }
-        state.player.sponsorFavor -= 30
+        addFavor(-30, &state)
         state.signals.append(.parachute)
         let fullNote = "\(note) — \(mentorName(state))"
         state.addLog("A silver parachute drifts down out of the dark. Inside: \(def.name). \(fullNote)", .sponsor)

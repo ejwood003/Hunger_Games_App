@@ -34,46 +34,61 @@ extension GameEngine {
         )
 
         let canon = content.canon[config.arena] ?? []
-        canon.forEach { usedNames.insert($0.name) }
+        canon.compactMap(\.name).forEach { usedNames.insert($0) }
+        func randomName(_ gender: Gender) -> String {
+            let pool = (gender == .female ? content.names.female : content.names.male).filter { !usedNames.contains($0) }
+            let name = rng.pick(pool) ?? "Tribute \(tributes.count + 1)"
+            usedNames.insert(name)
+            return name
+        }
+        func randomAge(_ range: AgeRange?) -> Int {
+            let range = range ?? .reapingAge
+            return rng.int(range.low...range.high)
+        }
 
         for district in District.all {
             for gender in Gender.allCases {
                 var queue = canon.filter { $0.district == district && $0.gender == gender }
-                for slot in 0..<config.arena.tributesPerSlot {
-                    let isPlayerSlot = district == config.district && gender == config.gender && slot == 0
+                if district == config.district && gender == config.gender {
+                    let replaced = queue.firstIndex { $0.id == config.replacedTributeID } ?? (queue.isEmpty ? nil : 0)
+                    if let replaced { queue.remove(at: replaced) }
+                }
+                let isPlayerSlot = district == config.district && gender == config.gender
+                let slots = config.arena.tributesPerSlot - (isPlayerSlot ? 1 : 0)
+                for slot in 0..<slots {
                     let canonDef = queue.isEmpty ? nil : queue.removeFirst()
-                    if isPlayerSlot { continue }
                     if let def = canonDef, let build = content.build(def.buildID) {
                         let stats = build.stats.boosted(by: rivalBoost)
                         var tribute = Tribute(
-                            id: def.id, name: def.name, district: district, gender: gender, buildID: build.id,
+                            id: def.id, name: def.name ?? randomName(gender), district: district, gender: gender, buildID: build.id,
                             stats: stats, proficiencies: build.proficiencies,
                             health: Tribute.maxHealth(for: stats), maxHealth: Tribute.maxHealth(for: stats),
-                            position: start, weaponID: def.weapon, fate: def.fate, isCanon: true
+                            position: start, weaponID: def.weapon, fate: def.fate, isCanon: def.name != nil
                         )
                         tribute.gives = def.gives ?? []
                         tribute.revealsClock = def.revealsClock ?? false
+                        tribute.age = randomAge(def.age)
                         tributes.append(tribute)
                     } else {
                         let builds = content.builds(for: district)
                         guard let build = rng.pick(builds) else { continue }
-                        let pool = (gender == .female ? content.names.female : content.names.male).filter { !usedNames.contains($0) }
-                        let name = rng.pick(pool) ?? "Tribute \(district)-\(tributes.count)"
-                        usedNames.insert(name)
                         let stats = build.stats.boosted(by: rivalBoost)
                         let baseFate = District.isCareer(district) ? 0.6 : 0.35
-                        tributes.append(Tribute(
-                            id: "d\(district)-\(gender.rawValue)-\(slot)", name: name, district: district, gender: gender,
+                        var tribute = Tribute(
+                            id: "d\(district)-\(gender.rawValue)-\(slot)", name: randomName(gender), district: district, gender: gender,
                             buildID: build.id, stats: stats, proficiencies: build.proficiencies,
                             health: Tribute.maxHealth(for: stats), maxHealth: Tribute.maxHealth(for: stats),
                             position: start, fate: baseFate + rng.double(-0.1...0.15), isCanon: false
-                        ))
+                        )
+                        tribute.age = randomAge(nil)
+                        tributes.append(tribute)
                     }
                 }
             }
         }
 
         var player = PlayerState(tribute: playerTribute)
+        player.tribute.age = config.arena.isVictorField ? rng.int(20...45) : rng.int(12...18)
         player.sponsorFavor = playerStats[.charisma] * 3
         player.visited = [start]
 
@@ -87,6 +102,9 @@ extension GameEngine {
             _ = grantItem(itemID, &state, silent: true)
         }
         revealAround(start, radius: 1, &state)
+        state.mentorOptions = rollMentors(config, &state.rng)
+        stockCornucopia(&state)
+        if config.arena == .games75 { hideChests(&state) }
 
         if config.startMode == .reaping {
             state.day = 0
@@ -95,5 +113,22 @@ extension GameEngine {
             beginBloodbath(&state)
         }
         return state
+    }
+
+    /// Canon arenas use the books' pairings. Generated arenas draw two victors from the district's pool, except District 12.
+    func rollMentors(_ config: SetupConfig, _ rng: inout SeededRNG) -> [String] {
+        if config.arena.isCanon {
+            return content.canonMentors(config.arena, district: config.district).map(\.name)
+        }
+        if config.district == 12 { return ["Haymitch Abernathy"] }
+        return rng.shuffled(content.mentorPool(district: config.district)).prefix(2).map(\.name)
+    }
+
+    /// Four pieces of Beast Armor, each in its own chest somewhere in the jungle.
+    func hideChests(_ state: inout GameState) {
+        let jungle = state.rng.shuffled(arena(state).tiles(in: [.jungle]))
+        let pieces = ["beast_helm", "beast_chestplate", "beast_gauntlets", "beast_greaves"]
+        for (tile, piece) in zip(jungle, pieces) { state.chests[tile] = piece }
+        state.beastHealth = content.mutts["the_beast"]?.health
     }
 }

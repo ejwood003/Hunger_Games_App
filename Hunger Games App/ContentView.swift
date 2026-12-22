@@ -45,7 +45,7 @@ private struct RootView: View {
                 } onCancel: {
                     showingSetup = false
                 }
-                .transition(.move(edge: .trailing))
+                .transition(.opacity)
             } else {
                 TitleView(hasSave: session.hasSavedRun) {
                     showingSetup = true

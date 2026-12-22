@@ -93,7 +93,7 @@ extension GameEngine {
         let here = state.player.tribute.position
         let candidates = state.livingNPCs.filter {
             $0.isCareer && state.hunters[$0.id] == nil && (1...2).contains($0.position.distance(to: here))
-                && !isFriendlyToPlayer($0, state)
+                && !isFriendlyToPlayer($0, state) && !isGuard($0.id, state)
         }
         guard let spotter = candidates.min(by: { $0.position.distance(to: here) < $1.position.distance(to: here) }) else { return }
         // In a cramped arena the Careers are always close; scale noticing so small maps aren't a constant hunt.

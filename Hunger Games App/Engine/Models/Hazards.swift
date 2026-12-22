@@ -85,9 +85,22 @@ enum StartMode: String, Codable, CaseIterable, Identifiable {
 /// Chapters of the Reaping mode, played before the Bloodbath.
 enum PreludeStage: Codable, Equatable {
     case reaping
+    /// On the train: pick one of your district's mentors.
+    case mentor
+    /// Learn about alliances and sponsors, or go it alone.
     case train
+    case allianceTutorial(step: Int)
+    /// Walking the Training Center floor.
     case training(day: Int)
+    /// Working a station for the day.
+    case station(day: Int, TrainingStation)
+    /// Plan what to show the Gamemakers.
+    case showcase
     case privateSession
+    /// The training score card.
+    case score
     case interview
+    /// The sponsor meter sliding to its new value.
+    case sponsorReveal(before: Int, after: Int)
     case launch
 }

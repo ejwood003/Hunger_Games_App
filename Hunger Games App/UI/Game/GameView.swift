@@ -5,6 +5,8 @@ struct GameView: View {
     let onNewGame: () -> Void
 
     @State private var showingSidebar = false
+    @State private var showingRoster = false
+    @State private var showingHistory = false
 
     var body: some View {
         if let state = session.state {
@@ -12,11 +14,16 @@ struct GameView: View {
                 let wide = proxy.size.width >= 820
                 HStack(spacing: 0) {
                     VStack(spacing: 0) {
-                        StatusHeader(state: state, showsSidebarButton: !wide) {
-                            withAnimation(.snappy) { showingSidebar = true }
+                        StatusHeader(state: state, showsSidebarButton: !wide,
+                                     onSidebar: { withAnimation(.snappy) { showingSidebar = true } },
+                                     onRoster: { showingRoster = true },
+                                     onHistory: { showingHistory = true })
+                        if case .bloodbath = state.phase {
+                            BloodbathStage(state: state, options: session.options, send: session.send)
+                        } else {
+                            StoryPage(entries: state.log, day: state.day)
+                            PhasePanel(session: session, state: state, maxHeight: proxy.size.height * 0.62, onNewGame: onNewGame)
                         }
-                        NarrationLog(entries: state.log)
-                        PhasePanel(session: session, state: state, maxHeight: proxy.size.height * 0.62, onNewGame: onNewGame)
                     }
                     if wide {
                         Divider().overlay(Color.white.opacity(0.08))
@@ -31,6 +38,8 @@ struct GameView: View {
                 }
             }
             .background(Theme.background)
+            .sheet(isPresented: $showingRoster) { RosterSheet(state: state) }
+            .sheet(isPresented: $showingHistory) { HistorySheet(entries: state.log) }
         }
     }
 
@@ -56,11 +65,13 @@ private struct StatusHeader: View {
     let state: GameState
     let showsSidebarButton: Bool
     let onSidebar: () -> Void
+    let onRoster: () -> Void
+    let onHistory: () -> Void
 
     var body: some View {
         let player = state.player
         VStack(spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
+            HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(state.day == 0 ? "The Capitol" : "Day \(state.day) · \(state.timeOfDay)")
                         .font(.headline)
@@ -69,9 +80,20 @@ private struct StatusHeader: View {
                         .foregroundStyle(Theme.muted)
                 }
                 Spacer()
-                Label("\(state.aliveCount) remain", systemImage: "person.3.fill")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(Theme.gold)
+                Button(action: onHistory) {
+                    Image(systemName: "book.pages")
+                        .font(.title3)
+                        .frame(width: 36, height: 36)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("History")
+                Button(action: onRoster) {
+                    Label("\(state.aliveCount) remain", systemImage: "person.3.fill")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(Theme.gold)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Show every tribute")
                 if showsSidebarButton {
                     Button(action: onSidebar) {
                         Image(systemName: "backpack.fill")
@@ -110,87 +132,6 @@ struct VitalBar: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(value) of \(max)")
-    }
-}
-
-// MARK: - Narration
-
-private struct NarrationLog: View {
-    let entries: [LogEntry]
-
-    var body: some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 10) {
-                    ForEach(Array(entries.enumerated()), id: \.element.id) { index, entry in
-                        if index == 0 || entries[index - 1].day != entry.day {
-                            DayDivider(day: entry.day)
-                        }
-                        LogLine(entry: entry, isLatest: index >= entries.count - 3)
-                            .id(entry.id)
-                    }
-                }
-                .padding(16)
-                .frame(maxWidth: 720, alignment: .leading)
-                .frame(maxWidth: .infinity)
-            }
-            .onAppear { scrollToEnd(proxy, animated: false) }
-            .onChange(of: entries.last?.id) { _, _ in scrollToEnd(proxy, animated: true) }
-        }
-    }
-
-    private func scrollToEnd(_ proxy: ScrollViewProxy, animated: Bool) {
-        guard let last = entries.last?.id else { return }
-        if animated {
-            withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo(last, anchor: .bottom) }
-        } else {
-            proxy.scrollTo(last, anchor: .bottom)
-        }
-    }
-}
-
-private struct DayDivider: View {
-    let day: Int
-
-    var body: some View {
-        HStack {
-            Rectangle().fill(Theme.gold.opacity(0.25)).frame(height: 1)
-            Text(day == 0 ? "THE CAPITOL" : "DAY \(day)")
-                .font(.caption2.weight(.bold))
-                .tracking(1.5)
-                .foregroundStyle(Theme.gold)
-            Rectangle().fill(Theme.gold.opacity(0.25)).frame(height: 1)
-        }
-        .padding(.vertical, 4)
-    }
-}
-
-private struct LogLine: View {
-    let entry: LogEntry
-    let isLatest: Bool
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            if let symbol {
-                Image(systemName: symbol)
-                    .font(.caption)
-                    .foregroundStyle(Theme.color(for: entry.style))
-            }
-            Text(entry.text)
-                .font(entry.style == .system ? Theme.narration.italic() : Theme.narration)
-                .foregroundStyle(Theme.color(for: entry.style))
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .opacity(isLatest ? 1 : 0.72)
-    }
-
-    private var symbol: String? {
-        switch entry.style {
-        case .cannon: "burst.fill"
-        case .sponsor: "gift.fill"
-        case .danger: "exclamationmark.triangle.fill"
-        default: nil
-        }
     }
 }
 
@@ -239,9 +180,13 @@ private struct PhasePanel: View {
     private var content: some View {
         switch state.phase {
         case .prelude(let stage):
-            ChoiceList(title: stage.title, subtitle: nil, options: session.options, send: session.send)
+            prelude(stage)
         case .bloodbath:
-            BloodbathCountdown(options: session.options, send: session.send)
+            EmptyView()
+        case .cornucopia:
+            ChoiceList(title: "Inside the Cornucopia",
+                       subtitle: "\(state.cornucopiaStock.count) things left. Taking costs no time, but every item raises the odds someone walks in.",
+                       options: session.options, send: session.send)
         case .exploring:
             ExploreControls(session: session, state: state)
         case .event(let id):
@@ -261,6 +206,24 @@ private struct PhasePanel: View {
         }
     }
 
+    @ViewBuilder
+    private func prelude(_ stage: PreludeStage) -> some View {
+        switch stage {
+        case .training(let day) where state.training?.path != nil:
+            TrainingControls(session: session, state: state, day: day)
+        case .station(_, .crafting):
+            CraftingStationPanel(session: session, state: state)
+        case .score:
+            ScoreCard(state: state, send: session.send)
+        case .sponsorReveal(let before, let after):
+            SponsorMeter(before: before, after: after, send: session.send)
+        case .launch:
+            LaunchPanel(send: session.send)
+        default:
+            ChoiceList(title: stage.title, subtitle: nil, options: session.options, send: session.send)
+        }
+    }
+
     private func encounterSubtitle(_ encounter: EncounterState) -> String {
         let group = encounter.tributeIDs.compactMap { state.tribute($0) }
         let who = session.engine.groupDescription(group)
@@ -276,33 +239,59 @@ private struct PhasePanel: View {
     }
 }
 
-/// The last ten seconds on the plate. Tapping a choice locks it in; it resolves on the gong.
-/// If nothing is chosen in time, the tribute freezes.
-private struct BloodbathCountdown: View {
+/// The last ten seconds on the plate. The count sits in the middle of the story; the plans wait below.
+/// Tapping a plan locks it in and it resolves on the gong. If nothing is chosen in time, the tribute freezes.
+private struct BloodbathStage: View {
     static let seconds = 10
 
+    let state: GameState
     let options: [ChoiceOption]
     let send: (PlayerAction) -> Void
 
-    @State private var remaining = BloodbathCountdown.seconds
+    @State private var remaining = BloodbathStage.seconds
     @State private var plan: PlayerAction?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .center) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("The countdown").font(Theme.heading)
+        VStack(spacing: 0) {
+            ZStack {
+                StoryPage(entries: state.log, day: state.day)
+                    .opacity(0.35)
+                    .allowsHitTesting(false)
+                VStack(spacing: 4) {
+                    Text("\(remaining)")
+                        .font(.system(size: 120, weight: .bold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(remaining <= 3 ? Theme.blood : Theme.gold)
+                        .contentTransition(.numericText(countsDown: true))
+                        .shadow(color: .black, radius: 12)
+                        .accessibilityLabel("\(remaining) seconds")
                     Text(plan == nil ? "Choose your plan before the gong." : "Plan locked in. Wait for the gong.")
                         .font(.subheadline)
-                        .foregroundStyle(Theme.muted)
+                        .foregroundStyle(Theme.text)
+                        .shadow(color: .black, radius: 6)
                 }
-                Spacer()
-                Text("\(remaining)")
-                    .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(remaining <= 3 ? Theme.blood : Theme.gold)
-                    .contentTransition(.numericText(countsDown: true))
-                    .accessibilityLabel("\(remaining) seconds")
             }
+            .frame(maxHeight: .infinity)
+            VStack(spacing: 0) {
+                Rectangle().fill(Theme.gold.opacity(0.2)).frame(height: 1)
+                choices
+                    .padding(16)
+                    .frame(maxWidth: 720)
+                    .frame(maxWidth: .infinity)
+            }
+            .background(Theme.panel.ignoresSafeArea(edges: .bottom))
+        }
+        .task {
+            while remaining > 0 {
+                try? await Task.sleep(for: .seconds(1))
+                if Task.isCancelled { return }
+                withAnimation { remaining -= 1 }
+            }
+            send(plan ?? .bloodbath(.freeze))
+        }
+    }
+
+    private var choices: some View {
+        VStack(alignment: .leading, spacing: 10) {
             ForEach(options) { option in
                 Button { plan = option.action } label: {
                     HStack {
@@ -327,14 +316,6 @@ private struct BloodbathCountdown: View {
                 }
                 .disabled(!option.enabled || remaining == 0)
             }
-        }
-        .task {
-            while remaining > 0 {
-                try? await Task.sleep(for: .seconds(1))
-                if Task.isCancelled { return }
-                withAnimation { remaining -= 1 }
-            }
-            send(plan ?? .bloodbath(.freeze))
         }
     }
 }

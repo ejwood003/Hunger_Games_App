@@ -1,7 +1,7 @@
 import Foundation
 
 enum ItemCategory: String, Codable {
-    case weapon, food, water, medicine, tool, clothing, misc
+    case weapon, food, water, medicine, tool, clothing, armor, misc
 }
 
 enum ClothingSlot: String, Codable, CaseIterable, CodingKeyRepresentable {
@@ -34,6 +34,9 @@ struct ItemDef: Codable, Identifiable, Equatable {
     var warmth: Int? = nil
     var protection: Int? = nil
     var stealth: Int? = nil
+
+    // Beast Armor: worn whenever carried, and soaks the Beast's blows.
+    var beastWard: Int? = nil
 
     // Containers
     var carryBonus: Double? = nil

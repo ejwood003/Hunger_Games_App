@@ -9,6 +9,9 @@
   { "id": "mace", "name": "Mace", "description": "A spiked mace. No finesse required.", "category": "weapon", "weight": 4, "skill": "mace", "damage": 10 },
   { "id": "blowgun", "name": "Blowgun and Darts", "description": "Silent darts, perfect for an ambush.", "category": "weapon", "weight": 0.5, "skill": "blowgun", "damage": 6, "ranged": true },
   { "id": "sickle", "name": "Sickle", "description": "A curved harvest blade.", "category": "weapon", "weight": 1.5, "skill": "sickle", "damage": 8, "tags": ["blade"] },
+  { "id": "old_sword", "name": "Old Sword", "description": "A plain, heavy sword buried under the tarps. Nobody else wanted it.", "category": "weapon", "weight": 3, "skill": "sword", "damage": 12, "tags": ["blade"] },
+  { "id": "beast_slayer", "name": "The Beast-Slayer", "description": "Runes run the length of the blade. It cuts like any sword, but against the Beast it bites deep.", "category": "weapon", "weight": 3, "skill": "sword", "damage": 12, "tags": ["blade", "beastbane"] },
+  { "id": "crafted_spear", "name": "Hafted Spear", "description": "A straight pole with a blade lashed to the tip. Your own work.", "category": "weapon", "weight": 2, "skill": "spear", "damage": 7 },
   { "id": "improvised_spear", "name": "Sharpened Stick", "description": "A branch whittled to a point. Better than nothing.", "category": "weapon", "weight": 1.5, "skill": "spear", "damage": 5 },
   { "id": "net", "name": "Weighted Net", "description": "Throw it in a fight to entangle an enemy for a few turns.", "category": "tool", "weight": 1.5, "tags": ["net"] },
 
@@ -30,6 +33,7 @@
 
   { "id": "bandages", "name": "Bandages", "description": "Clean gauze and tape.", "category": "medicine", "weight": 0.2, "heal": 15, "cures": true },
   { "id": "medkit", "name": "Capitol Medicine", "description": "A tiny pot of miraculous Capitol salve.", "category": "medicine", "weight": 0.3, "heal": 40, "cures": true },
+  { "id": "charcoal", "name": "Charcoal Tablet", "description": "Swallowed the moment poison hits, it soaks up the toxin before it can kill you. Used automatically.", "category": "tool", "weight": 0.1, "tags": ["charcoal"] },
   { "id": "plantain_leaves", "name": "Chewed Leaves", "description": "Medicinal leaves that draw out venom.", "category": "medicine", "weight": 0.1, "heal": 10, "cures": true },
 
   { "id": "backpack_small", "name": "Orange Backpack", "description": "A small pack. Lets you carry more.", "category": "tool", "weight": 1, "carryBonus": 6 },
@@ -51,5 +55,9 @@
   { "id": "helmet", "name": "Padded Helmet", "description": "Protects your skull. Hard to hear through.", "category": "clothing", "weight": 1.5, "slot": "head", "protection": 2, "stealth": -1 },
   { "id": "wool_hat", "name": "Wool Hat", "description": "Scratchy and warm.", "category": "clothing", "weight": 0.2, "slot": "head", "warmth": 2 },
   { "id": "gloves", "name": "Leather Gloves", "description": "Warm and protective.", "category": "clothing", "weight": 0.3, "slot": "accessory", "warmth": 1, "protection": 1 },
+  { "id": "beast_helm", "name": "Beast Helm", "description": "A horned iron helm, scored with claw marks. Part of a set.", "category": "armor", "weight": 1.5, "protection": 1, "beastWard": 3 },
+  { "id": "beast_chestplate", "name": "Beast Chestplate", "description": "Heavy iron plate over the heart. Part of a set.", "category": "armor", "weight": 2, "protection": 1, "beastWard": 4 },
+  { "id": "beast_gauntlets", "name": "Beast Gauntlets", "description": "Iron gloves that could turn aside a fang. Part of a set.", "category": "armor", "weight": 1, "protection": 1, "beastWard": 3 },
+  { "id": "beast_greaves", "name": "Beast Greaves", "description": "Iron shin guards, dented by something enormous. Part of a set.", "category": "armor", "weight": 1.5, "protection": 1, "beastWard": 3 },
   { "id": "district_token", "name": "District Token", "description": "A small reminder of home. It steadies you.", "category": "clothing", "weight": 0.1, "slot": "accessory" }
 ]

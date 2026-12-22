@@ -11,16 +11,69 @@ struct TributeBuild: Codable, Identifiable, Equatable {
 
 struct CanonTributeDef: Codable, Identifiable {
     let id: String
-    let name: String
+    /// Unnamed canon tributes get a random name from the pool each game.
+    var name: String? = nil
     let district: Int
     let gender: Gender
     let buildID: String
     var weapon: String? = nil
     /// 0...1 bias toward surviving; canon victors and late finishers sit near the top.
     let fate: Double
+    var age: AgeRange? = nil
     var bio: String? = nil
     var gives: [String]? = nil
     var revealsClock: Bool? = nil
+}
+
+/// An exact age (`17`) or a range (`[40, 49]`) in content files.
+struct AgeRange: Codable, Equatable {
+    let low: Int
+    let high: Int
+
+    init(_ low: Int, _ high: Int) {
+        self.low = low
+        self.high = high
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let exact = try? container.decode(Int.self) {
+            self.init(exact, exact)
+        } else {
+            let pair = try container.decode([Int].self)
+            self.init(pair.first ?? 12, pair.last ?? 18)
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        if low == high { try container.encode(low) } else { try container.encode([low, high]) }
+    }
+
+    static let reapingAge = AgeRange(12, 18)
+}
+
+/// What choosing a mentor gives you on the train.
+struct MentorPerk: Codable, Equatable {
+    var stat: StatKind? = nil
+    var favor: Int? = nil
+    var weapon: Skill? = nil
+    /// "medicine": medicine gifts more likely. "often": gifts arrive more often.
+    var gifts: String? = nil
+}
+
+struct MentorDef: Codable, Identifiable, Equatable {
+    var id: String { name }
+    let name: String
+    let district: Int
+    let victory: String
+    let perk: MentorPerk
+}
+
+struct MentorRoster: Codable {
+    let mentors: [MentorDef]
+    /// Canon pairings by content key ("50", "74", "75"), then district.
+    let games: [String: [String: [String]]]
 }
 
 struct MuttDef: Codable, Identifiable {

@@ -24,6 +24,8 @@ extension GameEngine {
             state.player.inCareerPack = true
         }
         resolveNPCBloodbath(&state)
+        lootCornucopiaInBloodbath(&state)
+        defer { refreshGuards(&state) }
         let arena = arena(state)
         let center = arena.center
 
@@ -63,7 +65,7 @@ extension GameEngine {
         case .grabNearby:
             if roll(Check(stat: .agility, difficulty: 10), &state).success {
                 state.addLog("You snatch an orange backpack from the grass and keep running.", .success)
-                for item in ["backpack_small", "crackers", "water_flask"] { grantItem(item, &state) }
+                for item in ["backpack_small", "crackers", "water_flask"] + poisonParadiseRations(state) { grantItem(item, &state) }
             } else {
                 damagePlayer(8, cause: "the bloodbath", &state)
                 state.addLog("You fight another tribute for a pack and come away with a scrap of it and a cut on your cheek.", .danger)
@@ -90,20 +92,29 @@ extension GameEngine {
         }
     }
 
+    /// Everything in Poison Paradise is poison, so every pack carries clean water, food, and a charcoal tablet.
+    func poisonParadiseRations(_ state: GameState) -> [String] {
+        state.arena == .games50 ? ["water_flask", "bread", "charcoal"] : []
+    }
+
     func claimCornucopiaLoot(best: Bool, _ state: inout GameState) {
-        let loot = arena(state).cornucopiaLoot
+        let loot = state.cornucopiaStock.filter { $0 != "old_sword" }
         let profs = state.player.tribute.proficiencies
         let weapons = loot.filter { content.item($0)?.category == .weapon }
         let favored = weapons.max {
             profs.tier(content.item($0)?.skill ?? .unarmed) < profs.tier(content.item($1)?.skill ?? .unarmed)
         }
+        var claimed: [String] = []
         if best {
-            if let favored { grantItem(favored, &state) }
-            grantItem("backpack_large", &state)
+            if let favored { claimed.append(favored) }
+            claimed.append("backpack_large")
             let extras = state.rng.shuffled(loot.filter { content.item($0)?.category != .weapon && $0 != "backpack_large" })
-            for item in extras.prefix(2) { grantItem(item, &state) }
+            claimed += extras.prefix(2)
         } else if let any = state.rng.pick(loot) {
-            grantItem(any, &state)
+            claimed.append(any)
+        }
+        for item in claimed + poisonParadiseRations(state) where grantItem(item, &state) {
+            takeFromStock(item, &state)
         }
     }
 

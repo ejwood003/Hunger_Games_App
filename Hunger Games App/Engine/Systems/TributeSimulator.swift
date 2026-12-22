@@ -4,8 +4,28 @@ import Foundation
 extension GameEngine {
     func simulateTributes(_ state: inout GameState) {
         moveTributes(&state)
+        springTraps(&state)
         resolveOffscreenFights(&state)
         applyAttrition(&state)
+        scavengeCornucopia(&state)
+        refreshGuards(&state)
+    }
+
+    /// Tribute traps the player set catch the next rival who wanders onto the tile.
+    func springTraps(_ state: inout GameState) {
+        for trap in state.traps {
+            guard let victim = state.livingNPCs.first(where: { !$0.isAlly && $0.position == trap }),
+                  let index = state.index(of: victim.id) else { continue }
+            state.traps.remove(trap)
+            if state.rng.chance(0.55) {
+                markDead(victim.id, cause: "caught in \(state.player.tribute.name)'s trap", &state)
+                state.player.tribute.kills += 1
+                addFavor(6, &state)
+            } else {
+                state.tributes[index].health = max(1, state.tributes[index].health - 15)
+                state.addLog("Somewhere out there, one of your traps springs. A scream, then nothing.", .system)
+            }
+        }
     }
 
     // MARK: - Pacing
@@ -29,8 +49,9 @@ extension GameEngine {
         let arena = arena(state)
         let refuge = arena.refuge
         let player = state.player.tribute.position
+        let guards = Set(state.cornucopiaGuards)
         let careerLeader = state.herding ? nil : state.tributes.firstIndex {
-            $0.isAlive && !$0.isAlly && $0.isCareer && state.hunters[$0.id] == nil
+            $0.isAlive && !$0.isAlly && $0.isCareer && state.hunters[$0.id] == nil && !guards.contains($0.id)
         }
         let chasing = Set(state.pursuit?.tributeIDs ?? [])
 
@@ -39,7 +60,7 @@ extension GameEngine {
                 state.tributes[index].position = player
                 continue
             }
-            if chasing.contains(state.tributes[index].id) { continue }
+            if chasing.contains(state.tributes[index].id) || guards.contains(state.tributes[index].id) { continue }
             let current = state.tributes[index].position
             let fleeingLava = state.lavaLine.map { current.y >= $0 - 2 } ?? false
             if state.herding || fleeingLava {
@@ -138,7 +159,9 @@ extension GameEngine {
                 chance += 0.06 * (1.2 - tribute.fate)
             }
             let hazardChance = hazardDeathChance(at: tribute.position, state)
-            if hazardChance > 0, state.rng.chance(hazardChance) {
+            if isBeastAwake(at: tribute.position, state), state.rng.chance(0.8) {
+                markDead(tribute.id, cause: "torn apart by The Beast", &state)
+            } else if hazardChance > 0, state.rng.chance(hazardChance) {
                 markDead(tribute.id, cause: hazardCause(at: tribute.position, state), &state)
             } else if state.rng.chance(chance) {
                 markDead(tribute.id, cause: state.rng.pick(causes) ?? "the arena", &state)
@@ -152,7 +175,7 @@ extension GameEngine {
         switch state.arena {
         case .games74: ["the firestorm", "an infected wound", "tracker jackers", "the cold", "a fall from a tree", "dehydration"]
         case .games50: ["poisoned flowers", "the carnivorous squirrels", "the candy-pink birds", "poison butterflies", "a poisoned stream", "the volcano"]
-        case .games75: ["the poison fog", "the monkey mutts", "the tidal wave", "the lightning", "the blood rain", "the jabberjays' madness"]
+        case .games75: ["the poison fog", "the monkey mutts", "the tidal wave", "the lightning", "the blood rain", "the jabberjays' madness", "the sinking sand", "the insects"]
         case .generated:
             ["an infected wound", "dehydration", "a fall", "the cold", "a poisoned stream"]
                 + (content.mutts[arena(state).herdMutt].map { [$0.plural.lowercased()] } ?? [])

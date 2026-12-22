@@ -128,40 +128,62 @@ struct NightPanel: View {
 
 // MARK: - Ending
 
+/// After the player's cannon: who won, and who fell after them.
+private struct AftermathView: View {
+    let state: GameState
+    let aftermath: Aftermath
+    let onRoster: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader(title: "The Games went on")
+            if let victor = aftermath.victorID.flatMap(state.tribute) {
+                HStack(spacing: 10) {
+                    Image(systemName: "crown.fill").foregroundStyle(Theme.gold)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("\(victor.name), District \(victor.district)").font(.headline)
+                        Text("Victor on day \(aftermath.finalDay)").font(.caption).foregroundStyle(Theme.muted)
+                    }
+                }
+            }
+            if !aftermath.laterDeaths.isEmpty {
+                Text("Fell after you").font(.caption.weight(.semibold)).foregroundStyle(Theme.muted)
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(Array(aftermath.laterDeaths.enumerated()), id: \.element) { index, id in
+                        if let tribute = state.tribute(id) {
+                            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                Text("\(index + 1).").font(.caption.monospacedDigit()).foregroundStyle(Theme.muted)
+                                    .frame(width: 24, alignment: .trailing)
+                                Text("\(tribute.name) (D\(tribute.district))").font(.caption.weight(.medium))
+                                Text("\(tribute.causeOfDeath ?? "the arena"), day \(tribute.deathDay ?? aftermath.finalDay)")
+                                    .font(.caption)
+                                    .foregroundStyle(Theme.muted)
+                            }
+                        }
+                    }
+                }
+            }
+            Button("See every tribute", action: onRoster)
+                .buttonStyle(PrimaryButtonStyle(tint: Theme.panelRaised, foreground: Theme.text))
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Theme.panelRaised.opacity(0.5)))
+    }
+}
+
 struct EndingPanel: View {
     let state: GameState
     let ending: Ending
     let onNewGame: () -> Void
     let onTitle: () -> Void
 
+    @State private var showingRoster = false
+
     var body: some View {
         VStack(spacing: 14) {
-            Image(systemName: ending.isVictory ? "crown.fill" : "xmark.seal.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(ending.isVictory ? Theme.gold : Theme.blood)
-            Text(title)
-                .font(Theme.title)
-                .multilineTextAlignment(.center)
-            Text(subtitle)
-                .font(.subheadline)
-                .foregroundStyle(Theme.muted)
-                .multilineTextAlignment(.center)
-            HStack(spacing: 24) {
-                stat("Days", "\(state.day)")
-                stat("Kills", "\(state.player.tribute.kills)")
-                stat("Place", placement)
-            }
-            .padding(.vertical, 6)
-            if let seed = state.config.arenaSeed {
-                VStack(spacing: 4) {
-                    Text("ARENA SEED")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(Theme.muted)
-                    Text(ArenaGenerator.code(for: seed))
-                        .font(.title3.monospaced().weight(.bold))
-                        .foregroundStyle(Theme.gold)
-                        .textSelection(.enabled)
-                }
+            content
+            if let aftermath = state.aftermath, !ending.isVictory {
+                AftermathView(state: state, aftermath: aftermath) { showingRoster = true }
             }
             HStack(spacing: 10) {
                 Button("Title Screen", action: onTitle)
@@ -171,6 +193,38 @@ struct EndingPanel: View {
             }
         }
         .frame(maxWidth: .infinity)
+        .sheet(isPresented: $showingRoster) { RosterSheet(state: state) }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        Image(systemName: ending.isVictory ? "crown.fill" : "xmark.seal.fill")
+            .font(.system(size: 44))
+            .foregroundStyle(ending.isVictory ? Theme.gold : Theme.blood)
+        Text(title)
+            .font(Theme.title)
+            .multilineTextAlignment(.center)
+        Text(subtitle)
+            .font(.subheadline)
+            .foregroundStyle(Theme.muted)
+            .multilineTextAlignment(.center)
+        HStack(spacing: 24) {
+            stat("Days", "\(state.day)")
+            stat("Kills", "\(state.player.tribute.kills)")
+            stat("Place", placement)
+        }
+        .padding(.vertical, 6)
+        if let seed = state.config.arenaSeed {
+            VStack(spacing: 4) {
+                Text("ARENA SEED")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(Theme.muted)
+                Text(ArenaGenerator.code(for: seed))
+                    .font(.title3.monospaced().weight(.bold))
+                    .foregroundStyle(Theme.gold)
+                    .textSelection(.enabled)
+            }
+        }
     }
 
     private var title: String {
@@ -182,6 +236,7 @@ struct EndingPanel: View {
 
     private var subtitle: String {
         switch ending {
+        case .victory(.beastSlayer): "The Beast is dead. The Capitol has a new President: \(state.player.tribute.name) of District \(state.player.tribute.district)."
         case .victory: "\(state.player.tribute.name) of District \(state.player.tribute.district) wins \(state.title)."
         case .death(let cause, _): "Killed by \(cause) on day \(state.day)."
         }

@@ -43,5 +43,10 @@
     "id": "spider_mutts", "name": "Silk Spider", "plural": "Silk Spiders",
     "health": 16, "damage": 6, "accuracy": 0.7, "agility": 8, "minCount": 3, "maxCount": 4,
     "description": "Dog-sized spiders that drop on silver threads, fangs dripping."
+  },
+  {
+    "id": "the_beast", "name": "The Beast", "plural": "The Beast",
+    "health": 150, "damage": 24, "accuracy": 0.8, "agility": 6, "minCount": 1, "maxCount": 1,
+    "description": "It's the size of a hovercraft, all matted fur, horns, and too many teeth. Blades skid off its hide."
   }
 ]

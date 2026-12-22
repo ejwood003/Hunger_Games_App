@@ -63,12 +63,27 @@ enum TestSupport {
         }
 
         switch state.phase {
+        case .prelude(.training(let day)):
+            guard let training = state.training, training.path != nil else { return options.first?.action }
+            if has(.prelude(0)) { return .prelude(0) }
+            let target = TrainingStation.allCases.first { engine.isStationOpen($0, day: day, state) }?.coord ?? training.position
+            let step = Direction.allCases
+                .filter { TrainingState.contains(training.position.moved($0)) }
+                .min { training.position.moved($0).distance(to: target) < training.position.moved($1).distance(to: target) }
+            return step.map { .move($0) }
         case .prelude:
             return options.first?.action
+        case .cornucopia(let visit):
+            if has(.cornucopia(.take("old_sword"))) { return .cornucopia(.take("old_sword")) }
+            if visit.taken < 2, let take = options.first(where: {
+                if case .cornucopia(.take) = $0.action { return true } else { return false }
+            }) { return take.action }
+            return .cornucopia(.leave)
         case .bloodbath:
             return has(.bloodbath(.joinCareers)) ? .bloodbath(.joinCareers) : .bloodbath(.grabNearby)
         case .exploring:
             if has(.rigWire) { return .rigWire }
+            if has(.cornucopia(.enter)) && !state.cornucopiaStock.isEmpty && rng.chance(0.5) { return .cornucopia(.enter) }
             let arena = engine.arena(state)
             let here = player.tribute.position
             let refuge = arena.refuge
@@ -98,6 +113,7 @@ enum TestSupport {
             if encounter.playerSpottedFirst { return health > 0.6 ? .encounter(.ambush) : .encounter(.slipAway) }
             return has(.encounter(.proposeAlliance)) ? .encounter(.proposeAlliance) : .encounter(.backAway)
         case .combat(let combat):
+            if let downed = combat.pendingMercy.first { return .combat(.finish(downed)) }
             if health < 0.35, let heal = rows.first(where: { $0.def.heal != nil }) { return .combat(.useItem(heal.item.id)) }
             if health < 0.25 && combat.canFlee { return .combat(.flee) }
             if let weakest = combat.enemies.min(by: { $0.health < $1.health }) { return .combat(.attack(weakest.id)) }

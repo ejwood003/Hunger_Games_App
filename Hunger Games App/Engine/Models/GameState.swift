@@ -10,6 +10,8 @@ struct SetupConfig: Codable, Equatable {
     var startMode: StartMode = .games
     /// Seed for a generated arena; nil rolls a new one.
     var arenaSeed: UInt64? = nil
+    /// The canon tribute whose place you take (the 50th lets you choose).
+    var replacedTributeID: String? = nil
 }
 
 enum Side: String, Codable {
@@ -37,6 +39,10 @@ struct CombatState: Codable, Equatable {
     var canParley: Bool
     var canFlee = true
     var lastRound: [String] = []
+    /// Tributes the player has beaten down, waiting on mercy or a killing blow.
+    var pendingMercy: [String] = []
+    /// A Training Center bout against a dummy: nothing here can hurt you.
+    var practice = false
 
     var enemies: [Combatant] { combatants.filter { $0.side == .enemy && $0.isActive } }
     var allies: [Combatant] { combatants.filter { $0.side == .ally && $0.isActive } }
@@ -64,7 +70,7 @@ struct FinaleState: Codable, Equatable {
 }
 
 enum VictoryKind: String, Codable {
-    case lastStanding, berries, forceField, arenaBreak
+    case lastStanding, berries, forceField, arenaBreak, beastSlayer
 
     var title: String {
         switch self {
@@ -72,6 +78,7 @@ enum VictoryKind: String, Codable {
         case .berries: "The Star-Crossed Victors"
         case .forceField: "The Force-Field Trick"
         case .arenaBreak: "The Arena Breaks"
+        case .beastSlayer: "President of Panem"
         }
     }
 }
@@ -93,6 +100,7 @@ enum Phase: Codable, Equatable {
     case event(String)
     case encounter(EncounterState)
     case combat(CombatState)
+    case cornucopia(CornucopiaVisit)
     case night(NightState)
     case finale(FinaleState)
     case gameOver(Ending)
@@ -152,7 +160,33 @@ struct GameState: Codable, Equatable {
     var schedule: [ScheduledEvent] = []
     var trainingScore: Int?
 
+    // Mentors
+    var mentorOptions: [String] = []
+    var mentor: String?
+    var training: TrainingState?
+
+    // The Cornucopia
+    var cornucopiaStock: [String] = []
+    /// Careers posted at the Cornucopia while nine or more tributes live.
+    var cornucopiaGuards: [String] = []
+
+    // Crafting
+    /// Absolute turn (`day * turnsPerDay + turn`) when a daytime snare comes good.
+    var snareReadyAt: Int?
+    var traps: Set<Coord> = []
+
+    // Poison Paradise
+    var lastFlowerDay = 0
+
+    // The Beast (75th)
+    /// Hidden chests and the armor piece inside each.
+    var chests: [Coord: String] = [:]
+    var beastHealth: Int?
+
+    var aftermath: Aftermath?
+
     var arena: ArenaID { config.arena }
+    var absoluteTurn: Int { day * GameState.turnsPerDay + turn }
     var title: String { customArena?.title ?? config.arena.title }
     var endgameStarted: Bool { herding }
 
@@ -186,6 +220,6 @@ struct GameState: Codable, Equatable {
 
     mutating func addLog(_ text: String, _ style: LogStyle = .narration) {
         log.append(LogEntry(day: day, text: text, style: style))
-        if log.count > 300 { log.removeFirst(log.count - 300) }
+        if log.count > 2000 { log.removeFirst(log.count - 2000) }
     }
 }
